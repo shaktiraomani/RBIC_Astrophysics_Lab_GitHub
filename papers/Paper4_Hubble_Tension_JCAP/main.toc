@@ -1,0 +1,17 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {section}{\numberline {2}The Unified RBIC Framework}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Multiverse Topology and the Geometric Interval}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}The Ramanujan--Bose Condensate and Running Coupling}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Theoretical Constraint on $\alpha _0$ via Mock Modular Forms}{2}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Physical Mechanisms of Tension Resolution}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}The Three-State Dynamical Classification}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Jeans Scale Gravitational Transition}{3}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Non-linear Large-Scale Structure Contribution}{4}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}BRB Dark Energy Activation and Interval Geometry}{4}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Stochasticity and Inter-Survey Scatter}{5}{section.4}%
+\contentsline {section}{\numberline {5}Observational Constraints: MCMC with Real Data}{5}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Datasets}{5}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Results and Theoretical Validation}{5}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}The $S_8$ Tension}{6}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Conclusion and Predictions}{6}{section.6}%

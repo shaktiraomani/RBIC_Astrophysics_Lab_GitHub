@@ -1,0 +1,48 @@
+
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
+
+\bibitem{Planck2018}
+{\scshape Planck Collaboration} collaboration, \emph{Planck 2018 results. vi.
+  cosmological parameters}, {\emph{Astronomy \& Astrophysics} {\bfseries 641}
+  (2020) A6}.
+
+\bibitem{Riess2022}
+A.G.~Riess et~al., \emph{A comprehensive measurement of the local value of the
+  hubble constant}, {\emph{The Astrophysical Journal Letters} {\bfseries 934}
+  (2022) L7}.
+
+\bibitem{JWST2024_SH0ES}
+A.G.~Riess et~al., \emph{Jwst observations reject unrecognized crowding of
+  cepheid photometry}, {\emph{ApJL} {\bfseries 962} (2024) L17}.
+
+\bibitem{Freedman2025}
+W.L.~Freedman et~al., \emph{Status of the hubble tension from the cchp},
+  {\emph{ApJ} {\bfseries 971} (2025) 1}.
+
+\bibitem{DESI2024}
+A.G.~Adame et~al., \emph{Desi 2024 vi: Cosmological constraints from the
+  measurements of baryon acoustic oscillations}, {\emph{arXiv preprint} (2024)
+  } [\href{https://arxiv.org/abs/2404.03002}{{\ttfamily 2404.03002}}].
+
+\bibitem{DabholkarMurthy2012}
+A.~Dabholkar, S.~Murthy and D.~Zagier, \emph{Quantum black holes, wall
+  crossing, and mock modular forms}, {\emph{arXiv preprint} (2012) }
+  [\href{https://arxiv.org/abs/1208.4074}{{\ttfamily 1208.4074}}].
+
+\bibitem{MorrisThorne1988}
+M.S.~Morris and K.S.~Thorne, \emph{Wormholes in spacetime and their use for
+  interstellar travel}, {\emph{Am. J. Phys.} {\bfseries 56} (1988) 395}.
+
+\bibitem{Cautun2016}
+M.~Cautun et~al., \emph{The mass of the milky way}, {\emph{MNRAS} {\bfseries
+  457} (2016) 844}.
+
+\bibitem{Maha2026_Paper2}
+S.R.~Mani, \emph{Rbic covariant perturbations}, {\emph{Unpublished Independent
+  Work} (2026) }.
+
+\bibitem{Burnham2002}
+K.P.~Burnham and D.R.~Anderson, \emph{Statistical analysis of cosmological
+  models}, {\emph{Model Selection and Multimodel Inference} (2002) }.
+
+\end{thebibliography}\endgroup

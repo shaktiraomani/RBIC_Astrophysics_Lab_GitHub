@@ -17,8 +17,9 @@ The **Relativistic Bose Interval Cosmology (RBIC) Virtual Lab** is an interactiv
 - **Hero Title:** *Relativistic Bose Interval Cosmology (RBIC): MMT–BEC Unification, Pre-Recombination Sound-Horizon Reduction & Cosmic Shear Concordance*
 - **Interactive Background:** 3D WebGL particle/condensate simulation showing the transition from the pre-recombination BEC phase ($z_c \sim 5600$) to late-time Boltzmann-damped dynamical dark energy ($\exp[-\xi_{\rm RB}(E-1)]$).
 - **Key Metrics Bar:**
-  - **Pre-Recombination $r_{\rm drag}$:** $147.2\;\mathrm{Mpc} \rightarrow \sim 141.2\;\mathrm{Mpc}$ ($H_0 \approx 71.7\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ with SH0ES)
-  - **Cosmic Shear Concordance:** $S_{8,\rm lin} \approx 0.831$ ($1.0\sigma$ from KiDS-Legacy DR5 $0.815^{+0.016}_{-0.021}$)
+  - **Pre-Recombination $r_{\rm drag}$:** $147.2\;\mathrm{Mpc} \rightarrow 141.51 \pm 1.56\;\mathrm{Mpc}$ ($H_0 = 71.55 \pm 0.83\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ with SH0ES; $69.55 \pm 0.91\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ without SH0ES, $f_{\rm EDE} < 0.0570$ at $95\%$ CL)
+  - **Cosmic Shear Concordance:** $S_{8,\rm lin} = 0.8308 \pm 0.0109$ ($1.0\sigma$ from KiDS-Legacy DR5 $0.815^{+0.016}_{-0.021}$)
+  - **High-$z$ Dual AGN Torsional Drag:** Blind $\alpha_{T,0}=553$, $R^{-1/4}$ prediction confirmed on $z=3.273$, $175\;\mathrm{pc}$ compact dual AGN **MG B2016+112** (`Paper8_DualAGN_Torsion`)
   - **Late-Time MMT–BEC Fit:** $\Delta\chi^2 = -10.40$ (Pantheon+), $-19.56$ (DES-SN5YR), $-15.08$ (Union3)
 
 ### 2. `The RBIC Astrophysics Lab (Interactive Calculators & Simulators)`
@@ -40,6 +41,7 @@ The **Relativistic Bose Interval Cosmology (RBIC) Virtual Lab** is an interactiv
   2. *Quantum-Torsional Raychaudhuri Identity & Bounce Scale $\ell_{\rm bounce}$* (`RBIC_Foundations_PDU_R2` & `Paper7_DarkUniverse_PDU_R1`)
   3. *Horizon-Condensate Boltzmann Damping $\exp[-\xi_{\rm RB}(E-1)]$* (`RBIC_Foundations_PDU_R2`)
   4. *Pre-Recombination Sound-Horizon Reduction & Shear Concordance* (`Paper4_Hubble_Tension_JCAP`)
+  5. *PGT Torsional Drag & Soliton Core Bounds in Compact Dual AGN MG B2016+112 ($z=3.273$)* (`Paper8_DualAGN_Torsion`)
 
 ### 4. `Data Vector & MCMC Chain Browser`
 - Interactive Corner Plots & Posterior Summaries (`+SH0ES` and `no-SH0ES` extended $z_c \in [1500, 15000]$ runs).

@@ -1,0 +1,6 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Overview: What This Document Contains}{2}{section.1}%
+\contentsline {section}{\numberline {2}MMT Action and Torsion Equations}{2}{section.2}%
+\contentsline {section}{\numberline {3}Holst Coupling and the Geometric Interval $\Delta L$}{2}{section.3}%
+\contentsline {section}{\numberline {4}Exact Background Evolution and Phantom Crossing}{2}{section.4}%
+\contentsline {section}{\numberline {5}Derivation of the Anisotropic Hubble Dipole}{3}{section.5}%
