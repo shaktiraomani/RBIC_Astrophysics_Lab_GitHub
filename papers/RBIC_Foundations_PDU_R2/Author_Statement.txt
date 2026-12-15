@@ -1,0 +1,84 @@
+AUTHOR CONTRIBUTION STATEMENT
+Journal: Physics of the Dark Universe
+Manuscript: "Relativistic Bose Interval Cosmology: Foundations,
+             Vacuum Thermodynamics, and Observational Synthesis"
+Author: Shakti Rao Mani
+
+─────────────────────────────────────────────
+CRediT (Contributor Roles Taxonomy) Statement
+─────────────────────────────────────────────
+
+Shakti Rao Mani — SOLE AUTHOR: Responsible for all aspects of the work.
+
+  • Conceptualization:   Developed the RBIC theoretical framework,
+                         including the BEC-torsion correspondence, the
+                         Madelung-fluid Raychaudhuri bounce, and the
+                         Boltzmann vacuum-activation mechanism.
+
+  • Methodology:         Derived all analytical results (Eqs. 1–27).
+                         Designed the MCMC sampling strategy, the
+                         free-σ₈ KiDS shear test, and the AIC/BIC
+                         model comparison protocol.
+
+  • Software:            Wrote all Python scripts for MCMC sampling
+                         (emcee), figure generation (matplotlib),
+                         proof verification (verify_all_proofs.py),
+                         and KiDS-Legacy DR5 data extraction.
+
+  • Formal Analysis:     Performed all numerical computations, ran all
+                         MCMC chains, and produced all figures and
+                         tables in the manuscript.
+
+  • Data Curation:       Extracted and curated observational data from
+                         Pantheon+, Union3, DES 5YR, KiDS-Legacy DR5,
+                         Planck 2018, and DESI DR2 public releases.
+
+  • Writing – Original Draft:   Wrote the entire manuscript.
+
+  • Writing – Review & Editing: Sole author; self-reviewed and revised
+                                 all sections.
+
+  • Visualization:       Created all 6 figures.
+
+  • Funding Acquisition: None. This research received no external funding.
+
+─────────────────────────────────────────────
+DECLARATION OF GENERATIVE AI USE
+─────────────────────────────────────────────
+AI-assisted tools were used for LaTeX formatting assistance and grammar
+checking of the manuscript text. All scientific content, derivations,
+numerical computations, and conclusions are the sole intellectual
+contribution of the author. No AI tool generated scientific results or
+made scientific decisions in this work.
+
+─────────────────────────────────────────────
+CONFLICT OF INTEREST
+─────────────────────────────────────────────
+The author declares that there are no known competing financial interests
+or personal relationships that could have appeared to influence the work
+reported in this paper.
+
+─────────────────────────────────────────────
+FUNDING
+─────────────────────────────────────────────
+This research did not receive any specific grant from funding agencies in
+the public, commercial, or not-for-profit sectors.
+
+─────────────────────────────────────────────
+DATA AVAILABILITY
+─────────────────────────────────────────────
+All data, MCMC chains, and analysis scripts are available at:
+  GitHub: https://github.com/shaktiraomani/RBIC_Foundations
+
+Observational datasets used:
+  • Pantheon+ (Brout et al. 2022) — https://github.com/PantheonPlusSH0ES
+  • Union3 (Rubin et al. 2023) — https://supernova.lbl.gov/union/
+  • DES 5YR (Vincenzi et al. 2024) — https://des.ncsa.illinois.edu/
+  • KiDS-Legacy DR5 (Wright et al. 2025) — https://kids.strw.leidenuniv.nl/
+  • Planck 2018 (Planck Collaboration 2020) — https://pla.esac.esa.int/
+  • DESI DR2 (DESI Collaboration 2025) — https://data.desi.lbl.gov/
+
+─────────────────────────────────────────────
+Signed: Shakti Rao Mani
+Date:   November 25, 2026
+─────────────────────────────────────────────

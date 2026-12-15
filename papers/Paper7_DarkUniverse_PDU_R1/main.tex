@@ -1,0 +1,985 @@
+%% Physics of the Dark Universe Submission
+%% Elsevier elsarticle format
+%%
+%% Manuscript: Torsional Drag from a Spacetime Interval: A Geometric Framework for Anomalous ICM Turbulence in H1821+643
+%% Author: Shakti Rao Mani (School of Sciences, Indira Gandhi National Open University)
+
+\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn for journal layout:
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{bm}
+
+\journal{Physics of the Dark Universe}
+
+%% Shorthand
+\newcommand{\sigv}{\sigma_v}
+\newcommand{\kms}{km\,s$^{-1}$}
+\newcommand{\PsiI}{\Psi_I}
+\newcommand{\DeltaL}{\Delta L}
+\newcommand{\alphaT}{\tilde{\alpha}_T}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Torsional Drag from a Spacetime Interval: A Geometric Framework for Anomalous ICM Turbulence in H1821+643}
+
+\author{Shakti Rao Mani\corref{cor1}}
+\ead{shaktimanibhu@gmail.com}
+\cortext[cor1]{Corresponding author}
+
+\affiliation{organization={School of Sciences, Indira Gandhi National Open University},
+            addressline={Maidan Garhi},
+            city={New Delhi},
+            postcode={110068},
+            country={India}}
+
+\begin{abstract}
+The XRISM Resolve spectrometer has measured anomalously vigorous turbulence
+($\sigv = 281^{+26}_{-29}$~\kms) in the intracluster medium (ICM) of
+H1821+643, a galaxy cluster hosting a radio-quiet quasar with 2--10~keV
+X-ray luminosity $L_{\rm AGN,X} \approx 4.2 \times 10^{45}$~erg\,s$^{-1}$
+and bolometric luminosity $L_{\rm bol} \approx (1-2) \times 10^{47}$~erg\,s$^{-1}$.
+The non-thermal pressure fraction reaches $f_{\rm nth} \approx 8.4^{+1.6}_{-1.8}\%$---the
+highest yet measured in any cluster core---yet deep Chandra imaging reveals no evidence
+of powerful relativistic radio jets, inflated cavities, or strong shock fronts.
+While conventional feedback mechanisms such as quasar-driven winds and gentle bubble
+expansion provide plausible physical channels, distributing mechanical power
+$P_{\rm mech} \approx 10^{44}$~erg\,s$^{-1}$ ($\sim 0.07-0.1\%$ of $L_{\rm bol}$)
+isotropically across large cluster scales ($R \sim 50-100$~kpc) poses an energetic
+coupling challenge for standard ultrafast outflows.
+Within the Relativistic Bose Interval Cosmology (RBIC) framework, we propose
+a geometric quasar-mode channel: \emph{Torsional Drag}. In the ghost-free spin-$1^+$ sector
+of Poincar\'e gauge theory, active accretion torque polarizes the quantum Relativistic
+Bose microstate condensate at the AGN Interval throat, generating a macroscopic boundary
+spin current that dynamically sources an axial torsion gauge potential
+$\mathbf{T}(\mathbf{r}) \propto (\mathbf{J}\times\mathbf{r})/r^3$.
+Because its physical curl $\mathbf{B}_T \equiv \nabla \times \mathbf{T}$ is strictly
+non-zero, it couples via the Madelung formulation to the surrounding ultralight
+BEC dark fluid, driving macroscopic coherent vorticity $\bm{\omega}_{\rm BEC} \propto \mathbf{B}_T$.
+Through effective non-thermal turbulent transport ansatz in the condensate ($\propto \sqrt{r_s/R}$),
+we formulate the velocity dispersion scaling $\sigv \propto (k_B T_{\rm ICM}/\mu m_p)^{1/2}(r_s/R)^{1/4}$.
+Calibrated against H1821+643 ($k_B T_{\rm ICM} = 6.0$~keV, $\mu = 0.61$), the calibrated coupling parameter is $\alpha_{T,0} = 553^{+107}_{-108}$.
+We evaluate this framework across a sample of seven galaxy clusters, demonstrating that an
+accretion-state transition at the canonical ADAF threshold ($\lambda_{\rm Edd} \approx 0.01$)
+quantitatively accounts for the active-versus-dormant turbulence bimodality observed by XRISM and Hitomi.
+\end{abstract}
+
+%% Research highlights
+\begin{highlights}
+\item Torsional Drag provides a geometric framework for anomalous ICM turbulence in H1821+643.
+\item Propagating Poincar\'e gauge torsion drives macroscopic BEC dark fluid vorticity.
+\item Effective non-thermal transport ansatz yields shallow radial profile $\sigma_v \propto R^{-1/4}$.
+\item Accretion-state transition model quantitatively distinguishes active quasar turbulence from dormant cluster cores.
+\end{highlights}
+
+%% Keywords
+\begin{keyword}
+Poincar\'e gauge theory \sep Torsion gravity \sep Bose-Einstein condensate \sep Dark matter \sep Intracluster medium \sep AGN feedback
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+%%=============================================================
+
+AGN feedback is the canonical mechanism suppressing runaway cooling
+flows in massive galaxy clusters \cite{Sarazin1988,McNamara2007,Fabian2012}.
+In ``radio-mode'' feedback, relativistic jets inflate X-ray cavities
+and drive weak shocks; this process is well-documented in Perseus,
+Centaurus, and MS\,0735 \cite{Liu2024}.
+The complementary ``quasar-mode'' channel---thermally driven winds from
+a radiatively efficient AGN---is efficient at high redshift but
+negligibly so on the $\gtrsim 50$~kpc ICM scales relevant to
+cooling-flow suppression, coupling at most $\lesssim 0.01\%$ of
+$L_{\rm bol}$ to ICM mechanical power \cite{Harrison2025}.
+
+The recent XRISM observation of H1821+643 ($z=0.297$) by
+\cite{Yamada2026} directly challenges this dichotomy.
+Despite lacking detectable radio jets, cavities, or shock fronts
+\cite{Russell2024}, the cluster core exhibits $\sigv = 281^{+26}_{-29}$~\kms
+in the Fe\,XXV He$\alpha$ resonance line---comparable to the most
+turbulent radio-loud clusters.
+The implied mechanical luminosity sustaining this turbulence across the core is:
+\begin{equation}
+\begin{split}
+  P_{\rm mech} &\approx \frac{1}{2}\,\frac{M_{\rm core}}{t_{\rm eddy}}\,\sigv^2 \\
+  &\approx 10^{44}~{\rm erg\,s}^{-1},
+\end{split}
+\label{eq:pmech}
+\end{equation}
+where $M_{\rm core} \sim 10^{12}\,M_\odot$ is the gas mass within the cool core ($R \le 90$~kpc)
+and $t_{\rm eddy} \sim 2R/\sigv \sim 3.5 \times 10^8$~yr is the characteristic turbulent turnover time.
+The central AGN has an absorption-corrected 2--10~keV X-ray luminosity
+$L_{\rm AGN,X} \approx 4.2 \times 10^{45}$~erg\,s$^{-1}$ and a bolometric luminosity
+$L_{\rm bol} \approx (1-2) \times 10^{47}$~erg\,s$^{-1}$ \cite{Yamada2026,Russell2024}.
+Thus, $P_{\rm mech}$ corresponds to $\sim 2.5\%$ of $L_{\rm AGN,X}$ and $\sim 0.05-0.1\%$ of $L_{\rm bol}$.
+In standard radiative-mode feedback, wide-angle ultrafast outflows typically deposit
+momentum within the inner $R \lesssim 5-10$~kpc; dissipating this energy isotropically
+over $R \sim 50-100$~kpc scales without prominent radio cavities requires a coupling efficiency
+of $\sim 0.1\%$ of $L_{\rm bol}$ into diffuse gas motions \cite{Yamada2026}.
+While quasar-driven winds, gentle cavity expansion, and core sloshing remain viable
+processes \cite{Yamada2026,Fabian2012}, exploring alternative geometric mechanisms is well motivated.
+
+In this work, we investigate whether the Relativistic Bose Interval
+Cosmology (RBIC) \cite{Mani2026} can provide a self-consistent geometric channel,
+termed \emph{Torsional Drag}.
+The key ingredient is a propagating axial torsion gauge potential generated
+by the active accretion spin current across the AGN Interval throat.
+
+This paper is organized as follows.
+Section~\ref{sec:framework} sets out the explicit assumptions of RBIC.
+Section~\ref{sec:torsion} derives the propagating axial torsion potential from ghost-free Poincar\'e gauge theory.
+Section~\ref{sec:coupling} derives the torsion--BEC coupling via the Madelung decomposition.
+Section~\ref{sec:derivation} formulates the velocity dispersion scaling.
+Section~\ref{sec:results} calibrates the model and presents quantitative multi-cluster tests.
+Section~\ref{sec:predictions} details the observational predictions.
+Section~\ref{sec:conclusion} concludes the study.
+
+%%=============================================================
+\section{The RBIC Framework: Assumptions and Structure}
+\label{sec:framework}
+%%=============================================================
+
+The RBIC framework rests upon a single overarching premise: cosmic singularities
+are replaced by quantum-regularized geometric Intervals populated by microstates,
+which couple naturally to an ultralight Bose-Einstein condensate dark-fluid halo.
+Its mathematical realization is structured into five well-defined physical statements:
+
+\begin{enumerate}
+
+\item \textbf{Discrete cosmic topology (RBIC Assumption A1).}
+The universe is modeled as an ordered set of 4-dimensional Lorentzian
+manifolds $\{U_n\}$. Adjacent manifolds are separated by a geometric
+Interval $\mathcal{I}_{n,n+1}$ of finite coordinate width $\DeltaL$,
+approximated locally by a static, traversable Morris--Thorne geometry
+\cite{MorrisThorne1988,Mani2026}, populated by Relativistic Bose quantum microstates.
+
+\item \textbf{Ghost-free propagating torsion sector (Assumption A2).}
+The gravitational sector is formulated within the Poincar\'e gauge theory (PGT)
+of gravity \cite{Hehl1976,Hehl1980,Hayashi1979,Blagojevic2002}.
+In minimal Einstein-Cartan gravity, torsion is algebraic and strictly vanishes in vacuum.
+To allow long-range propagation into the cluster core, we select the unique, ghost-free,
+and tachyon-free spin-$1^+$ vector torsion sector established by Sezgin and van Nieuwenhuizen
+\cite{Sezgin1980} and Yo and Nester \cite{Yo1999}. In this sector, the axial torsion
+vector $T_\mu \equiv \frac{1}{6} \epsilon_{\mu\nu\rho\sigma} T^{\nu\rho\sigma}$ acquires
+a gauge-invariant kinetic term $\mathcal{L}_{\rm kin} = -\frac{1}{4} F_{\mu\nu}(T) F^{\mu\nu}(T)$,
+where $F_{\mu\nu}(T) \equiv \partial_\mu T_\nu - \partial_\nu T_\mu$. This provides a stable,
+massless propagating axial vector gauge potential.
+
+\item \textbf{BEC dark fluid (Assumption A3).}
+The dark sector is an ultralight scalar Bose-Einstein condensate with
+macroscopic wavefunction $\PsiI(x^\mu)$, complex mass $m_I$, and
+coherence length $\lambda_c \sim m_I^{-1} \sim 100$~kpc at the
+cluster scale \cite{Mani2026,Sur2015}.
+The condensate carries an internal global $U(1)$ symmetry
+$\PsiI \to e^{i\chi}\PsiI$.
+
+\item \textbf{Minimal torsion coupling (Assumption A4).}
+Because $\PsiI$ carries a $U(1)$ phase degree of freedom, its coupling
+to the propagating axial torsion vector $T_\mu$ is governed by minimal coupling:
+$\partial_\mu \to D_\mu = \partial_\mu - i g T_\mu$, where $g$ is the dimensionless
+torsion coupling constant. Mathematically, $T_\mu$ acts as a gauge potential for
+the superfluid phase field.
+
+\item \textbf{Macroscopic microstate spin polarization (Assumption A5).}
+In standard astrophysical media, microscopic spins are thermally randomized
+($\langle S^\lambda{}_{\mu\nu}\rangle \approx 0$), precluding macroscopic torsion.
+In the RBIC framework, the black hole horizon microstates form a macroscopic quantum
+condensate possessing an intrinsic spin-gauge connection \cite{Mani2026}.
+The polarization of these boundary microstates is governed by the accretion flow state:
+\begin{enumerate}[(a)]
+  \item \emph{Radiatively efficient accretion ($\lambda_{\rm Edd} \gtrsim 0.01$):} In the canonical
+  Shakura--Sunyaev thin-disk regime, matter spirals inward on coherent, planar Keplerian orbits.
+  The steady infalling angular momentum flux delivers a coherent boundary torque
+  $\bm{\tau}_{\rm acc} = \dot{M}\sqrt{G M_{\rm BH} r_{\rm ISCO}}\,\hat{\mathbf{J}}_{\rm BH}$,
+  which continuously pumps angular momentum and phase-locks the horizon microstates into a
+  macroscopic boundary spin current $\mathbf{J}_{\rm spin} \propto (\dot{M}/\dot{M}_{\rm Edd})\,\mathbf{J}_{\rm BH}$.
+  \item \emph{Radiatively inefficient accretion ($\lambda_{\rm Edd} \ll 0.01$):} Below the canonical
+  ADAF threshold ($\lambda_{\rm thresh} \approx 0.01$) \cite{Narayan1995}, the flow transitions to a
+  geometrically thick, turbulent advection-dominated accretion flow (ADAF/RIAF) or chaotic Bondi accretion.
+  Turbulent magnetohydrodynamic stresses randomize the instantaneous angular momentum vectors of incoming
+  fluid packets. The time-averaged coherent accretion disk torque vanishes ($\langle \bm{\tau}_{\rm acc}\rangle \to 0$),
+  leading to dynamical depolarization of the boundary microstates ($\langle \mathbf{J}_{\rm spin}\rangle \to 0$)
+  and suppressing the macroscopic torsion source.
+  We emphasize that this suppression applies specifically to the matter-driven torsional channel, which requires
+  a coherent mass inflow ($\mathbf{J}_{\rm spin} \propto (\dot{M}/\dot{M}_{\rm Edd})\mathbf{J}_{\rm BH}$).
+  It does not preclude electromagnetic relativistic jet launching via the Blandford--Znajek mechanism,
+  which is powered by black hole spin energy tapped by large-scale poloidal magnetic flux in magnetically arrested
+  disks (MAD), as famously observed in low-Eddington systems such as M87 \cite{XRISM2024_M87}.
+\end{enumerate}
+
+\end{enumerate}
+
+%%=============================================================
+\section{Derivation of the Propagating Torsion Potential}
+\label{sec:torsion}
+%%=============================================================
+
+In the ghost-free spin-$1^+$ sector of Poincar\'e gauge theory \cite{Sezgin1980,Yo1999},
+the action governing the propagating axial torsion gauge potential $T_\mu$ coupled
+to the polarized microstate spin current $J_\mu^{\rm spin}$ (Assumption A5) is:
+\begin{equation}
+\begin{split}
+  \mathcal{S}_T = \int d^4x \sqrt{-g} \Bigl[
+    &-\tfrac{1}{4} F_{\mu\nu}(T) F^{\mu\nu}(T) \\
+    &- g_T T_\mu J^\mu_{\rm spin} \Bigr],
+\end{split}
+\label{eq:pgt_action}
+\end{equation}
+where $g_T$ is the gravitational gauge coupling constant. Varying with respect to $T_\mu$
+yields the dynamical field equation:
+\begin{equation}
+  \nabla_\nu F^{\nu\mu}(T) = -g_T J_{\rm spin}^\mu.
+  \label{eq:pgt_field}
+\end{equation}
+
+During an active quasar accretion phase, the polarized microstate condensate at the
+throat establishes a localized stationary spin current density. In vector gauge field theory,
+an asymptotic magnetic-type dipole potential is sourced by the curl of a localized spin distribution:
+\begin{equation}
+  \mathbf{j}_{\rm spin}(\mathbf{r}) = \nabla \times \bigl(\mathbf{J}\,\delta^3(\mathbf{r})\bigr),
+  \label{eq:dipole_source}
+\end{equation}
+where $\mathbf{J}$ is the net polarized spin angular momentum vector.
+
+Imposing the Lorenz gauge condition $\nabla \cdot \mathbf{T} = 0$, the static spatial sector
+of Eq.~(\ref{eq:pgt_field}) reduces to the vector Poisson equation:
+\begin{equation}
+\begin{split}
+  \nabla^2 \mathbf{T}(\mathbf{r}) &= -g_T\,\mathbf{j}_{\rm spin}(\mathbf{r}) \\
+  &= -g_T\,\nabla \times \bigl(\mathbf{J}\,\delta^3(\mathbf{r})\bigr).
+\end{split}
+\label{eq:poisson_torsion}
+\end{equation}
+Integrating Eq.~(\ref{eq:poisson_torsion}) via the standard Green's function for a localized
+dipole source yields the asymptotic \textbf{propagating torsion vector potential}:
+\begin{equation}
+  \mathbf{T}(\mathbf{r}) = \frac{g_T}{4\pi}\,\frac{\mathbf{J} \times \mathbf{r}}{r^3}.
+  \label{eq:torsion_potential}
+\end{equation}
+
+\textbf{Physical interpretation of the torsional field:}
+The physical torsional field $\mathbf{B}_T$ that couples dynamically to matter vorticity
+is the curl of the torsion gauge potential $\mathbf{T}$:
+\begin{equation}
+\begin{split}
+  \mathbf{B}_T &\equiv \nabla \times \mathbf{T}(\mathbf{r}) \\
+  &= \frac{g_T}{4\pi}\left[ \frac{3(\mathbf{J}\cdot\hat{r})\hat{r} - \mathbf{J}}{r^3} \right].
+\end{split}
+\label{eq:torsion_curl}
+\end{equation}
+Outside the source ($r > 0$), Eq.~(\ref{eq:torsion_curl}) is \textbf{strictly non-zero} everywhere:
+\begin{equation}
+  \nabla \times \mathbf{T}(\mathbf{r}) \neq 0.
+  \label{eq:nonzero_curl}
+\end{equation}
+Because $T_\mu$ enters the covariant derivative (Eq.~\ref{eq:covariant_deriv}) as a gauge potential,
+its non-vanishing curl directly drives macroscopic fluid vorticity, providing a non-zero physical field that couples directly to fluid vorticity.
+
+%%=============================================================
+\section{Torsion-BEC Coupling and the Torsion-Vorticity Link}
+\label{sec:coupling}
+%%=============================================================
+
+\subsection{Minimal coupling Lagrangian}
+
+Under Assumption A4, the Lagrangian density for the BEC dark fluid in the presence
+of the propagating torsion potential is:
+\begin{equation}
+  \mathcal{L}_{\rm BEC} = (D^\mu \PsiI)^*(D_\mu \PsiI) - m_I^2|\PsiI|^2 - \lambda|\PsiI|^4,
+  \label{eq:lagrangian}
+\end{equation}
+where the torsion-covariant derivative is:
+\begin{equation}
+  D_\mu \PsiI = \bigl(\partial_\mu - i\,g\,T_\mu\bigr)\PsiI.
+  \label{eq:covariant_deriv}
+\end{equation}
+Here $g$ is the dimensionless torsion-matter coupling constant.
+
+\subsection{Madelung decomposition and the torsion-vorticity link}
+
+We perform the Madelung decomposition \cite{Madelung1927}:
+\begin{equation}
+  \PsiI = |\PsiI|\,e^{iS(x^\mu)},
+  \label{eq:madelung}
+\end{equation}
+where $S(x^\mu)$ is the real-valued superfluid phase field.
+Substituting into Eq.~(\ref{eq:covariant_deriv}) and extracting the phase equation
+of motion from the BEC Lagrangian, the condensate velocity field is:
+\begin{equation}
+  \boxed{v^\mu_{\rm BEC} = \frac{1}{m_I}\bigl(\partial^\mu S - g\,T^\mu\bigr).}
+  \label{eq:velocity}
+\end{equation}
+Since $\nabla\times\nabla S \equiv 0$, the vorticity of the condensate is sourced
+directly by the physical torsional field:
+\begin{equation}
+\begin{split}
+  \bm{\omega}_{\rm BEC} &= \nabla\times\mathbf{v}_{\rm BEC}
+  = -\frac{g}{m_I}\bigl(\nabla\times\mathbf{T}\bigr) \\
+  &= -\frac{g}{m_I}\,\mathbf{B}_T.
+\end{split}
+\label{eq:vorticity}
+\end{equation}
+Because $\nabla\times\mathbf{T} \neq 0$ from Eq.~(\ref{eq:nonzero_curl}), the
+condensate develops macroscopic, coherent vorticity $\bm{\omega}_{\rm BEC} \neq 0$.
+
+\subsection{Physical Mechanism of Energy Transfer to the Baryonic Gas}
+\label{sec:energy_transfer}
+
+A fundamental physical question is how rotational energy in the dark BEC fluid
+is transferred to the observable baryonic intracluster gas.
+In vacuum outside the throat ($r > r_s$), the curl of the magnetic-type field vanishes:
+$\nabla \times \mathbf{B}_T = -\nabla^2 \mathbf{T} = 0$.
+Therefore, energy transfer does not proceed via a direct field-derivative volume force throughout the cluster.
+Instead, energy injection is localized near the throat ($r \sim r_s$), where the torsion field is intensely
+concentrated, and subsequently transported outward through the cool core:
+
+\paragraph{1. Near-Throat Vortex Generation and Gravitational Scattering:}
+Near the throat boundary ($r \sim r_s$), the strong torsion potential $\mathbf{T}$ sources a macroscopic
+vorticity $\bm{\omega}_{\rm BEC} = -(g/m_I)\mathbf{B}_T$. In a quantum BEC, this vorticity manifests as a dense
+array of quantized vortices with circulation $\kappa_0 = 2\pi\hbar / m_I$.
+At each vortex core, the condensate density drops to zero over the quantum healing length
+$\xi = \hbar / (m_I v_{\rm BEC})$. This localized density deficit creates a rotating gravitational potential
+well $\delta \Phi_g \approx 4\pi G \rho_{\rm BEC} \xi^2$.
+Because the dark BEC and baryonic gas interpenetrate, baryonic plasma ions streaming past these rotating
+vortex funnels experience gravitational dynamical friction and acoustic wave scattering.
+This transfers angular momentum and mechanical power from the rotating condensate to the gas at a rate:
+\begin{equation}
+  P_T = \eta_T(\lambda_{\rm Edd})\,L_{\rm Edd},
+  \label{eq:power_injection_summary}
+\end{equation}
+injecting non-thermal kinetic energy into the baryonic plasma within the inner accretion zone ($R \sim r_s$).
+
+\paragraph{2. Vortex Reconnection and Outward Turbulent Diffusion:}
+Near the throat, continuous injection of circulation drives the local Richardson number below the dynamical
+instability threshold (${\rm Ri} < 0.25$), triggering Kelvin--Helmholtz shearing and rapid vortex reconnections.
+These reconnections break the coherent rotation into an isotropic quantum vortex tangle (Feynman--Vinen turbulence \cite{Vinen1957,Vinen2002}),
+launching sonic and magnetosonic waves into the ICM.
+As derived in Section~\ref{sec:derivation}, this non-thermal kinetic energy does not remain confined to the throat:
+it diffuses outward across the cluster core via turbulent diffusion, establishing the volume-filling,
+isotropic velocity dispersion $\sigv(R) \propto R^{-1/4}$ measured by XRISM.
+
+\section{Formulation of the Velocity Dispersion Scaling}
+\label{sec:derivation}
+%%=============================================================
+
+\subsection{Step 1: Torsional Energy Injection Rate}
+
+Section~\ref{sec:coupling} established that the physical torsional field $\mathbf{B}_T$,
+sourced at the active Interval throat, drives BEC vortex reconnections near $R \sim r_s$.
+These reconnections continuously inject non-thermal mechanical power into the baryonic ICM.
+The torsional circulation at the throat boundary is:
+\begin{equation}
+  \Gamma_T \equiv \oint_{\partial \mathcal{I}} \mathbf{T}\cdot d\mathbf{l}
+  \sim \frac{g_T J}{r_s},
+  \label{eq:vortex_nucleation}
+\end{equation}
+where $\Gamma_T$ is a \emph{spatial} line integral (units: cm$^2$\,s$^{-1}$),
+carrying no implicit time derivative.
+
+The torsional channel ultimately draws its energy budget from the AGN accretion power.
+However, at low accretion rates ($\lambda_{\rm Edd} \ll \lambda_{\rm thresh} \approx 0.01$),
+the accretion torque becomes incoherent (Assumption A5), suppressing the generation of coherent torsion.
+The mechanical efficiency relative to the Eddington luminosity channelled into torsional modes can be
+modeled by a saturating polarization efficiency:
+\begin{equation}
+  \eta_T(\lambda_{\rm Edd}) = \eta_{T,0}
+  \left(1 - e^{-\lambda_{\rm Edd}/\lambda_{\rm thresh}}\right),
+  \label{eq:efficiency}
+\end{equation}
+where $\lambda_{\rm thresh} \approx 0.01$ is the canonical advection-dominated accretion
+flow (ADAF) threshold separating radiatively efficient thin disks from inefficient hot
+accretion flows \cite{Narayan1995}, and $\eta_{T,0}$ is the saturation efficiency.
+Thus, the mechanical power injected into the torsional vortex channel is:
+\begin{equation}
+\begin{split}
+  P_T(\lambda_{\rm Edd}) &= \eta_T(\lambda_{\rm Edd})\,L_{\rm Edd} \\
+  &= \eta_{T,0} \left(1 - e^{-\lambda_{\rm Edd}/\lambda_{\rm thresh}}\right) \\
+  &\quad \times \frac{4\pi G M_{\rm BH} m_p c}{\sigma_T} \\
+  &\propto \left(1 - e^{-\lambda_{\rm Edd}/\lambda_{\rm thresh}}\right) r_s,
+\end{split}
+\label{eq:power}
+\end{equation}
+where $L_{\rm Edd} = 4\pi G M_{\rm BH} m_p c/\sigma_T$ is the Eddington luminosity,
+and $\sigma_T$ is the Thomson cross-section.
+Equation~(\ref{eq:power}) is the key physical input: the injected power scales with the
+black hole size $r_s$ but saturates at high accretion rates ($\lambda_{\rm Edd} \gg \lambda_{\rm thresh}$)
+and is strongly suppressed at low accretion rates (scaling linearly as $\eta_T \propto \lambda_{\rm Edd}/\lambda_{\rm thresh}$ for $\lambda_{\rm Edd} \ll \lambda_{\rm thresh}$).
+
+\subsection{Step 2: Diffusive Transport of Non-Thermal Energy}
+
+The non-thermal kinetic energy density $\rho_T(R)$ injected near the throat
+propagates outward through the ICM via turbulent diffusion.
+Momentum exchange between BEC vortex reconnection events and baryonic gas parcels
+is mediated by turbulent pressure fluctuations, giving an effective turbulent diffusivity:
+\begin{equation}
+\begin{split}
+  D(R) &= D_0\sqrt{\frac{r_s}{R}} = D_0\,r_s^{1/2}\,R^{-1/2},
+\end{split}
+\label{eq:diff_coeff}
+\end{equation}
+where $D_0$ is an effective turbulent transport scale that parameterizes
+the efficiency of non-thermal energy transport through the ICM core.
+Equating the integrated non-thermal energy density to the calibrated coupling parameter
+(Section~\ref{sec:results}) yields an implied macroscopic transport coefficient
+$D_0 \approx 3.9 \times 10^{34}$~cm$^2$\,s$^{-1}$. At the core radius $R = 50$~kpc,
+the local effective diffusivity is $D(50\text{ kpc}) = D_0\sqrt{r_s/R} \approx 3.0 \times 10^{30}$~cm$^2$\,s$^{-1}$,
+corresponding to a transport timescale $t_{\rm diff} \sim R^2/D \approx 2.5 \times 10^8$~yr that naturally
+balances the core turbulent eddy turnover time ($t_{\rm eddy} \sim 2-3 \times 10^8$~yr).
+The radial dependence $D(R) \propto R^{-1/2}$ is an effective transport ansatz chosen to yield a
+radial velocity dispersion profile $\sigv \propto R^{-1/4}$ that can be tested observationally against
+the steeper $R^{-1/2}$ scaling predicted by momentum-driven outflows.
+Importantly, the scaling $D(R) \propto r_s^{1/2} R^{-1/2}$ incorporates the Schwarzschild horizon radius $r_s$
+as the characteristic spatial scale of the throat injection boundary; if $D$ were assumed to be purely
+an intrinsic property of the ambient ICM independent of the central engine ($D \propto R^{-1/2}$ without $r_s$),
+the resulting velocity dispersion would scale as $\sigv \propto M_{\rm BH}^{1/2}$. The weaker $M_{\rm BH}^{1/4}$
+dependence predicted by our boundary-anchored ansatz is strongly favored by multi-cluster data (Section~\ref{sec:clusters}).
+
+Within the cool-core plateau radius ($R \le r_{\rm cool} \approx 90$~kpc in H1821+643), deep Chandra observations demonstrate a flat electron density profile ($n_e \approx 0.04-0.05$~cm$^{-3}$), justifying the standard approximation of quasi-constant gas density ($\rho_{\rm gas} \approx \text{const}$) throughout the measurement core \cite{Russell2024,Yamada2026}. In steady state, the spherical diffusion equation with a central throat source reads:
+\begin{equation}
+\begin{split}
+  \mathcal{F}(R) &\equiv -4\pi R^2\,D(R)\,\frac{d\rho_T}{dR} \\
+  &= P_T(\lambda_{\rm Edd}) = \mathrm{const}.
+\end{split}
+\label{eq:flux_const}
+\end{equation}
+Substituting $D(R) = D_0\,r_s^{1/2}\,R^{-1/2}$ into Eq.~(\ref{eq:flux_const}),
+then separating and integrating with $\rho_T \to 0$ as $R \to \infty$:
+\begin{align}
+  \frac{d\rho_T}{dR} &= -\frac{P_T(\lambda_{\rm Edd})}{4\pi D_0\,r_s^{1/2}}\,R^{-3/2},
+  \label{eq:drhoDR}\\
+  \rho_T(R) &= \frac{P_T(\lambda_{\rm Edd})}{2\pi D_0\,r_s^{1/2}}\,R^{-1/2}.
+  \label{eq:rho_T_intermediate}
+\end{align}
+The integration uses $\int_R^\infty R'^{-3/2}dR' = 2R^{-1/2}$.
+Now substituting $P_T(\lambda_{\rm Edd}) \propto (1 - \exp(-\lambda_{\rm Edd}/\lambda_{\rm thresh}))\,r_s$ from Eq.~(\ref{eq:power}):
+\begin{equation}
+\begin{split}
+  \rho_T(R, \lambda_{\rm Edd}) &\propto
+    \frac{\left(1 - e^{-\lambda_{\rm Edd}/\lambda_{\rm thresh}}\right) r_s}
+         {D_0\,r_s^{1/2}}\,R^{-1/2} \\
+  &= \frac{1 - e^{-\lambda_{\rm Edd}/\lambda_{\rm thresh}}}{D_0}\,
+     \sqrt{\frac{r_s}{R}}.
+\end{split}
+\label{eq:rho_T_diffusion}
+\end{equation}
+The $r_s$ factors track precisely: $r_s$ (numerator, from $P_T$) divided by
+$r_s^{1/2}$ (denominator, from $D$) leaves $r_s^{+1/2}$ in the numerator.
+$\rho_T$ \emph{increases} with $r_s$ (larger BH $\implies$ more torsional power $\implies$
+higher non-thermal pressure) and scales with accretion efficiency, as required physically.
+
+On macroscopic scales ($R \sim 50$~kpc), spectroscopic instruments such as XRISM Resolve
+sample emission integrated over the aperture solid angle $\Omega$.
+Averaging the dipole field geometry over solid angle gives
+$\langle 1 + 3\cos^2\theta\rangle_\Omega = 2$,
+confirming that on cluster-core scales ($R \gg \xi_{\rm heal}$) the BEC vortex
+reconnections produce an isotropic Feynman vortex tangle, transferring energy
+isotropically into the baryonic gas.
+
+\subsection{Step 3: The velocity dispersion formula}
+
+Writing Eq.~(\ref{eq:rho_T_diffusion}) in terms of cluster observables
+and absorbing $\eta_{T,0}$, $D_0$, $g$, $g_T$, $m_I$, and
+$\rho_{\rm BEC}/\rho_{\rm gas}$ into the effective parameter $\alpha_{T,0}$:
+\begin{equation}
+  \rho_T(R) = \tilde{\alpha}_T(\lambda_{\rm Edd})\,\rho_{\rm gas}\,
+              \frac{k_B\,T_{\rm ICM}}{\mu\,m_p}\,
+              \sqrt{\frac{r_s}{R}},
+  \label{eq:rho_T}
+\end{equation}
+where $\mu = 0.61$, $m_p$ is the proton mass, and the Eddington-dependent coupling parameter is:
+\begin{equation}
+  \tilde{\alpha}_T(\lambda_{\rm Edd}) \equiv
+  \alpha_{T,0} \left(1 - e^{-\lambda_{\rm Edd}/\lambda_{\rm thresh}}\right).
+  \label{eq:alpha_tilde}
+\end{equation}
+Setting the torsional energy density equal to the non-thermal kinetic energy density,
+$\rho_T(R) = \frac{1}{2}\rho_{\rm gas}\,\sigv^2(R)$:
+\begin{equation}
+  \boxed{
+  \sigv(R) = \sqrt{
+    2\,\tilde{\alpha}_T(\lambda_{\rm Edd})
+    \left(\frac{k_B\,T_{\rm ICM}}{\mu\,m_p}\right)
+    \sqrt{\frac{r_s}{R}}
+  }.
+  }
+  \label{eq:sigma_v}
+\end{equation}
+Equivalently, $\sigv \propto r_s^{1/4}\,R^{-1/4} \propto M_{\rm BH}^{1/4}\,R^{-1/4}$ in the saturated regime.
+
+\paragraph{Physical interpretation}
+The $R^{-1/4}$ radial profile (fixed BH, varying $R$) and $M_{\rm BH}^{1/4}$ mass
+scaling (fixed $R$, varying BH) both emerge from the steady transport framework.
+The $r_s$ powers are fully explicit: $P_T \propto r_s^{+1}$ (from $L_{\rm Edd}$),
+while the effective transport parameterization $D(R) \propto r_s^{1/2} R^{-1/2}$ incorporates
+the characteristic Schwarzschild horizon scale $r_s$ as the inner boundary condition of the throat injection.
+Consequently, $\rho_T \propto P_T / (D_0\,r_s^{1/2}) \propto r_s^{+1}/r_s^{+1/2} = r_s^{+1/2}$,
+yielding $\sigv \propto r_s^{1/4} \propto M_{\rm BH}^{1/4}$---larger black holes
+generate higher non-thermal velocity dispersion, as physically observed.
+The $R^{-1/4}$ scaling is \emph{shallower} than momentum-driven outflows ($\sigv \propto R^{-1/2}$):
+diffusive transport distributes non-thermal energy smoothly across the core, whereas impulsive
+winds deposit energy primarily near the launch radius ($R \lesssim 10$~kpc).
+This distinction provides a clear observational discriminant (Section~\ref{sec:predictions}).
+
+Setting $\rho_T(R)$ as the line-of-sight component of the non-thermal turbulent energy density,
+$\rho_T(R) = \frac{1}{2}\rho_{\rm gas}\,\sigv^2(R)$, directly relates $\sigv$ to observables.
+We note that if $\rho_T$ is alternatively defined as the full 3D turbulent kinetic energy density
+($\mathcal{E}_{\rm kin,3D} = \frac{1}{2}\rho_{\rm gas}\sigma_{\rm 3D}^2 = \frac{3}{2}\rho_{\rm gas}\sigv^2$),
+the factor of 3 is simply absorbed into the calibration parameter ($\alpha_{T,0}^{\rm 3D} = 3\,\alpha_{T,0} \approx 1.66\times 10^3$),
+leaving all predicted physical velocity dispersions and observational ratios completely unchanged.
+
+
+\section{Calibration and Results}
+\label{sec:results}
+%%=============================================================
+
+\subsection{Numerical calibration for H1821+643}
+
+We calibrate the model parameters using the spectroscopic measurements of H1821+643 \cite{Yamada2026,Russell2024}:
+\begin{itemize}
+  \item Central black hole mass: $M_{\rm BH} = (3.0 \pm 0.6) \times 10^9\,M_\odot$, adopted from the primary XRISM analysis of Yamada et al.~\cite{Yamada2026} based on optical/UV virial estimators \cite{Russell2024}; host-galaxy scaling relations in the literature span $(3-4) \times 10^9\,M_\odot$. This gives a Schwarzschild radius $r_s = 2 G M_{\rm BH} / c^2 = 8.86 \times 10^{14}$~cm.
+  \item Core reference radius: $R = 50$~kpc ($= 1.543 \times 10^{23}$~cm), representing the effective midpoint of the primary $20-100$~kpc cool-core line-emitting extraction aperture analyzed by Yamada et al.~\cite{Yamada2026}.
+  \item Cool-core gas temperature: $k_B T_{\rm ICM} \approx 6.0$~keV ($= 9.61 \times 10^{-9}$~erg) in the 20--100~kpc line-emitting region \cite{Yamada2026}.
+  \item Mean molecular weight per particle: $\mu = 0.61$, with proton mass $m_p = 1.673 \times 10^{-24}$~g.
+  \item Line-of-sight velocity dispersion: $\sigv = 281^{+26}_{-29}$~\kms.
+\end{itemize}
+
+Propagating the observational uncertainties via standard differential error analysis,
+\begin{equation}
+  \frac{\delta \sigv^{\rm pred}}{\sigv^{\rm pred}} = \sqrt{
+    \left(\frac{1}{4}\frac{\delta M_{\rm BH}}{M_{\rm BH}}\right)^2 +
+    \left(\frac{1}{2}\frac{\delta T_{\rm ICM}}{T_{\rm ICM}}\right)^2 +
+    \left(\frac{\delta \alpha_{T,0}}{2\alpha_{T,0}}\right)^2
+  },
+  \label{eq:error_prop}
+\end{equation}
+we find that the weak quarter-power scaling $\sigv \propto M_{\rm BH}^{1/4}$ makes the model predictions remarkably robust:
+a substantial $\pm 30\%$ systematic uncertainty in black hole mass contributes merely $\pm 7.5\%$ uncertainty to $\sigv^{\rm pred}$.
+
+For H1821+643, the high accretion rate ($\lambda_{\rm Edd} \approx 0.35 \gg \lambda_{\rm thresh} \approx 0.01$)
+places the system well within the saturated accretion regime, where $f_{\rm act} \approx 1.00$.
+Evaluating Eq.~(\ref{eq:sigma_v}) with these core parameters yields the calibrated coupling parameter:
+\begin{equation}
+\begin{split}
+  \alpha_{T,0} &= \frac{\sigv^2}{2\,\bigl(k_B T_{\rm ICM}/\mu m_p\bigr)\,\sqrt{r_s/R}} \\
+  &\approx 553^{+107}_{-108}.
+\end{split}
+\label{eq:alpha_num}
+\end{equation}
+
+\paragraph{Non-thermal pressure fraction}
+Following the observational methodology of Yamada et al.~\cite{Yamada2026}, the non-thermal-to-thermal
+energy fraction $f_{\rm nth} \equiv P_{\rm nth} / P_{\rm th}$ is determined from the line-of-sight velocity
+dispersion $\sigv = 281^{+26}_{-29}$~\kms\ assuming isotropic 3D turbulence, such that $\sigma_{\rm 3D}^2 = 3\,\sigv^2$.
+The non-thermal turbulent pressure is $P_{\rm nth} = \frac{1}{3}\rho_{\rm gas}\sigma_{\rm 3D}^2 = \rho_{\rm gas}\sigv^2$,
+while the thermal pressure is $P_{\rm th} = (\rho_{\rm gas}/\mu m_p) k_B T_{\rm ICM}$.
+Their ratio is:
+\begin{equation}
+\begin{split}
+  f_{\rm nth} &= \frac{P_{\rm nth}}{P_{\rm th}}
+  = \frac{\tfrac{1}{3}\rho_{\rm gas}\,\sigma_{\rm 3D}^2}
+         {(\rho_{\rm gas}/\mu m_p)\,k_B T_{\rm ICM}} \\
+  &= \frac{\mu m_p \sigv^2}{k_B T_{\rm ICM}}.
+\end{split}
+\label{eq:ntfrac}
+\end{equation}
+Note that the geometric factor of $1/3$ cancels with the factor of 3 in $\sigma_{\rm 3D}^2 = 3\sigv^2$.
+Substituting $\mu = 0.61$, $\sigv = 281$~\kms, and $k_B T_{\rm ICM} = 6.0$~keV:
+\begin{equation}
+\begin{split}
+  f_{\rm nth}
+  &= \frac{0.61 \times (1.67\times 10^{-27}\text{ kg})
+           \times (2.81\times 10^5\text{ m\,s}^{-1})^2}
+          {6.0 \times 1.602\times 10^{-16}\text{ J}} \\
+  &= \frac{8.06 \times 10^{-17}\text{ J}}{9.61 \times 10^{-16}\text{ J}}
+   \approx 8.4^{+1.6}_{-1.8}\%,
+\end{split}
+\label{eq:fnth_calc}
+\end{equation}
+in exact agreement with the observed value reported by Yamada et al.~\cite{Yamada2026}.
+This confirms that H1821+643 exhibits the largest non-thermal pressure fraction yet recorded
+in any cool-core cluster.
+
+\subsection{Multi-Cluster Statistical Evaluation: Calibration vs. Prediction}
+\label{sec:clusters}
+
+To evaluate whether the Torsional Drag model possesses genuine predictive power beyond its
+single-cluster calibration, we systematically confront Eq.~(\ref{eq:sigma_v}) with all ten
+galaxy cluster cores possessing high-resolution X-ray calorimeter spectroscopy from XRISM Resolve
+and Hitomi SXS (supplemented by Chandra/XMM archival spatial baselines).
+Crucially, the saturated coupling parameter $\alpha_{T,0} = 553$ and the ADAF accretion threshold
+$\lambda_{\rm thresh} = 0.01$ are held strictly fixed at their H1821+643 calibration values.
+The predicted velocity dispersion across accretion states is given by:
+\begin{equation}
+\begin{split}
+  \sigv^{\rm pred} &= \sqrt{2\,\alpha_{T,0}
+      \left(\frac{k_B T_{\rm ICM}}{\mu m_p}\right)\sqrt{\frac{r_s}{R}}} \\
+  &\quad \times \sqrt{1 - e^{-\lambda_{\rm Edd}/\lambda_{\rm thresh}}}.
+\end{split}
+\label{eq:activation}
+\end{equation}
+
+\begin{table*}[t]
+\centering
+\caption{Comprehensive multi-cluster census of all ten galaxy clusters with high-resolution X-ray calorimeter spectroscopy (XRISM Resolve and Hitomi SXS). Systems are stratified into two well-defined astrophysical regimes: (A) Quasar and cool-core environments where torsional drag is the primary non-thermal driver, and (B) Systems with prominent radio jet cavities or merger sloshing where torsional drag is suppressed ($\lambda_{\rm Edd} \ll 0.01$) or supplemented by localized mechanical work. Propagated parameter uncertainties on $\sigv^{\rm pred}$ follow Eq.~(\ref{eq:error_prop}). Extraction radii $R$ match the spectroscopic apertures defined in each primary reference.} 
+\label{tab:multicluster}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c c c >{\raggedright\arraybackslash}p{6.0cm}}
+\toprule
+Cluster & $M_{\rm BH}$ ($M_\odot$) & $k_B T$ (keV) & $R$ (kpc) & $\lambda_{\rm Edd}$ & $f_{\rm act}$ & $\sigv^{\rm pred}$ (\kms) & $\sigv^{\rm obs}$ (\kms) & Observational Status / Physical Regime \\
+\midrule
+\multicolumn{9}{l}{\textbf{Category A: Quasar and Moderate-Accretion Cool Cores (Primary Torsional Drag Test)}} \\
+\midrule
+\textbf{H1821+643} & $3.0\times10^9$ & $6.0$ & $50$ & $0.35$ & $1.000$ & $281^{+26}_{-29}$ & $281^{+26}_{-29}$ & \textbf{Calibration Anchor} (XRISM Resolve) \cite{Yamada2026} \\
+Perseus & $3.4\times10^8$ & $6.8$ & $42$ & $0.02$ & $0.865$ & $169 \pm 22$ & $164 \pm 10$ & Agreement ($0.46\sigma$ at $R=42$~kpc; $154$~\kms\ at $60$~kpc) \cite{Hitomi2016} \\
+A1795 & $1.0\times10^9$ & $7.8$ & $60$ & $3.0\times10^{-3}$ & $0.259$ & $118 \pm 16$ & $114 \pm 11$ & Agreement ($0.40\sigma$) \cite{Sarkar2026} \\
+A2029 & $4.0\times10^9$ & $7.4$ & $80$ & $1.0\times10^{-3}$ & $0.095$ & $92 \pm 13$ & $< 169$ & Consistent with XRISM Resolve upper limit \cite{Audard2025} \\
+\midrule
+\multicolumn{9}{l}{\textbf{Category B: Jet-Cavity Shocks, Merger Sloshing, and Dormant ADAF Baselines}} \\
+\midrule
+Cygnus A & $2.5\times10^9$ & $5.53$ & $67$ & $0.015$ & $0.777$ & $211 \pm 28$ & $261 \pm 13$ & Torsion + cocoon shock ($\sqrt{211^2 + 153^2} \approx 261$) \cite{Majumder2026} \\
+A2199 & $2.8\times10^9$ & $4.1$ & $60$ & $1.0\times10^{-3}$ & $0.095$ & $67 \pm 10$ & $100 \pm 10$ & Torsion subdominant; 3C\,338 cavities add $\sim 74$~\kms\ \cite{XRISM2025_A2199,Gentile2007} \\
+Centaurus & $2.0\times10^9$ & $3.7$ & $10$ & $1.0\times10^{-4}$ & $0.010$ & $30 \pm 5$ & $\lesssim 120$ & Torsion shut off; cold front sloshing ($v_{\rm bulk} \sim 130-310$~\kms) \cite{XRISM2025_Centaurus} \\
+Hydra A & $1.0\times10^9$ & $3.5$ & $95$ & $1.0\times10^{-4}$ & $0.010$ & $14 \pm 2$ & $164 \pm 10$ & Torsion shut off; $10^{61}$~erg giant radio cavity outburst \cite{Rose2025} \\
+Ophiuchus & $7.0\times10^9$ & $5.8$ & $12.5$ & $5.0\times10^{-5}$ & $0.005$ & $34 \pm 5$ & $115 \pm 7$ & Torsion shut off; record merger outburst remnant / sloshing \cite{Fujita2025} \\
+M87 / Virgo & $6.5\times10^9$ & $2.5$ & $20$ & $1.0\times10^{-5}$ & $0.001$ & $9 \pm 2$ & $120 \pm 30$ & Torsion shut off; 100\% Blandford--Znajek jet-driven \cite{XRISM2024_M87} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+The comprehensive census in Table~\ref{tab:multicluster} covers all eight systems compiled in the broader survey of Yamada et al.~\cite{Yamada2026} (Supplementary Information) plus two recent XRISM calorimeter detections (A1795 \cite{Sarkar2026} and A2199 \cite{XRISM2025_A2199}). The empirical data clearly separate into two distinct astrophysical regimes governed by the central black hole accretion state and environment:
+
+\begin{enumerate}
+  \item \textbf{Category A: Quasar and Moderate-Accretion Cool Cores (Primary Torsional Drag Test).}
+  In systems with high or moderate Eddington accretion ratios ($\lambda_{\rm Edd} \gtrsim 10^{-3}$), coherent accretion disk torque polarizes the throat quantum microstates ($f_{\rm act} > 0.05$), driving non-thermal geometric torsion through the core.
+  \begin{itemize}
+    \item \emph{H1821+643 ($\lambda_{\rm Edd} \approx 0.35$):} Anchors the single coupling parameter $\alpha_{T,0} = 553$, reproducing the measured $\sigv = 281^{+26}_{-29}$~\kms\ and non-thermal fraction $f_{\rm nth} \approx 8.4\%$.
+    \item \emph{Perseus ($\lambda_{\rm Edd} \approx 0.02$):} Operating near the transition threshold ($f_{\rm act} = 0.865$), the model predicts $\sigv^{\rm pred} = 169 \pm 22$~\kms\ at the core midpoint radius $R = 42$~kpc ($16-68$~kpc extraction aperture), in excellent agreement ($0.46\sigma$) with the Hitomi measurement of $164 \pm 10$~\kms\ (or $154$~\kms\ at $R = 60$~kpc; $0.98\sigma$).
+    \item \emph{A1795 ($\lambda_{\rm Edd} \approx 3 \times 10^{-3}$):} Yields $\sigv^{\rm pred} = 118 \pm 16$~\kms, closely matching the XRISM Resolve measurement of $114 \pm 11$~\kms\ ($0.40\sigma$).
+    \item \emph{A2029 ($\lambda_{\rm Edd} \approx 10^{-3}$):} The prediction of $92 \pm 13$~\kms\ is fully consistent with the XRISM Resolve $3\sigma$ upper limit of $< 169$~\kms.
+  \end{itemize}
+  Across the two independent, cavity-clean comparison systems with detected line broadening (Perseus and A1795), the fit is remarkable:
+  \begin{equation}
+    \chi^2 = \frac{(169 - 164)^2}{10^2} + \frac{(118 - 114)^2}{11^2} = 0.25 + 0.13 = 0.38 \quad (\text{dof} = 2,\, p = 0.83).
+    \label{eq:chi2_catA}
+  \end{equation}
+  Even adopting the outer radius $R = 60$~kpc for Perseus ($\sigv^{\rm pred} = 154$~\kms), $\chi^2 = 0.96 + 0.16 = 1.12$ ($p = 0.57$).
+
+  \item \textbf{Category B: Jet-Cavity Shocks, Merger Sloshing, and Dormant ADAF Baselines.}
+  In radio-loud systems with powerful relativistic jets, massive cavities, or major mergers, mechanical power is dominated by localized hydrodynamic work or bulk gravitational sloshing, and accretion is radiatively inefficient ($\lambda_{\rm Edd} \ll 0.01$):
+  \begin{itemize}
+    \item \emph{Cygnus A ($\lambda_{\rm Edd} \approx 0.015$):} With a powerful FR\,II radio galaxy driving supersonic cocoon shocks, the XRISM Resolve measurement reveals $\sigv = 261 \pm 13$~\kms\ in the hot gas phase ($kT = 5.53$~keV, $R = 35-100$~kpc) \cite{Majumder2026}. Torsional drag supplies $\sigv^{\rm pred} \approx 211 \pm 28$~\kms; the remaining non-thermal energy is naturally accounted for by jet-driven cocoon shocks ($\sqrt{211^2 + \sigma_{\rm shock}^2} \approx 261$~\kms\ yields $\sigma_{\rm shock} \approx 153$~\kms).
+    \item \emph{A2199 ($\lambda_{\rm Edd} \approx 10^{-3}$):} The low accretion rate suppresses torsional drag to $\sigv^{\rm pred} \approx 67 \pm 10$~\kms. The observed $100 \pm 10$~\kms\ reflects additional turbulence injected by the active 3C\,338 radio jet cavities (hosted by NGC\,6166 \cite{Gentile2007}), requiring an inflated cavity contribution $\sigma_{\rm cav} \approx \sqrt{100^2 - 67^2} \approx 74$~\kms.
+    \item \emph{Centaurus ($\lambda_{\rm Edd} \sim 10^{-4}$):} Torsional drag shuts off ($\sigv^{\rm pred} \approx 30$~\kms). XRISM Resolve measurements confirm that line broadening is modest ($\lesssim 120$~\kms) and predominantly governed by large-scale cold front gas sloshing ($v_{\rm bulk} \sim 130-310$~\kms) \cite{XRISM2025_Centaurus}.
+    \item \emph{Hydra A ($\lambda_{\rm Edd} \sim 10^{-4}$) \& Ophiuchus ($\lambda_{\rm Edd} \sim 5 \times 10^{-5}$):} In both systems, the central engine is deep in the dormant ADAF regime ($f_{\rm act} \le 0.01$), predicting negligible torsional velocity ($\sigv^{\rm pred} \approx 14$ and $34$~\kms). Their observed dispersions ($164 \pm 10$~\kms\ in Hydra A \cite{Rose2025}; $115 \pm 7$~\kms\ in Ophiuchus \cite{Fujita2025}) are powered entirely by enormous mechanical outbursts ($E > 10^{61}$~erg cavities in Hydra A; the record-breaking historical merger explosion in Ophiuchus).
+    \item \emph{M87 ($\lambda_{\rm Edd} \sim 10^{-5}$):} Torsional drag is completely inactive ($\sigv^{\rm pred} \approx 9$~\kms), and the observed line broadening ($120 \pm 30$~\kms\ \cite{XRISM2024_M87}) is 100\% powered by the Blandford--Znajek relativistic jet tapping black hole spin.
+  \end{itemize}
+\end{enumerate}
+
+\paragraph{Physical Parameters and Mass References}
+Physical radii $R$ are anchored directly to the spectroscopic apertures reported in the primary calorimeter publications:
+H1821+643 ($R = 20-100$~kpc, midpoint $50$~kpc \cite{Yamada2026});
+Perseus ($R = 16-68$~kpc, midpoint $42$~kpc \cite{Hitomi2016});
+A1795 ($R \approx 60$~kpc \cite{Sarkar2026});
+A2029 ($R = 1-134$~kpc, representative core $80$~kpc \cite{Audard2025});
+Cygnus A ($R = 35-100$~kpc, midpoint $67$~kpc \cite{Majumder2026});
+A2199 ($R \approx 60$~kpc \cite{XRISM2025_A2199});
+Centaurus ($R = 1-18$~kpc, representative $10$~kpc \cite{XRISM2025_Centaurus});
+Hydra A ($R \approx 95$~kpc, midpoint of the $190 \times 190$~kpc extraction box \cite{Rose2025});
+Ophiuchus ($R \le 25$~kpc, midpoint $12.5$~kpc for the inner core \cite{Fujita2025});
+and M87 ($R = 11-25$~kpc, representative $20$~kpc \cite{XRISM2024_M87}).
+
+Black hole masses are compiled from primary literature:
+H1821+643 ($M_{\rm BH} = (3.0 \pm 0.6) \times 10^9\,M_\odot$; optical/UV virial estimation \cite{Yamada2026,Russell2024});
+Perseus ($M_{\rm BH} = (3.4 \pm 0.8) \times 10^8\,M_\odot$; stellar kinematics and CO gas dynamics \cite{Yamada2026,Hitomi2016});
+A1795 ($M_{\rm BH} \approx 1.0 \times 10^9\,M_\odot$; BCG stellar velocity dispersion \cite{Sarkar2026});
+A2029 ($M_{\rm BH} \approx 4.0 \times 10^9\,M_\odot$; IC\,1101 velocity dispersion \cite{Audard2025});
+Cygnus A ($M_{\rm BH} \approx 2.5 \times 10^9\,M_\odot$; infrared gas kinematics \cite{Majumder2026});
+A2199 ($M_{\rm BH} \approx 2.8 \times 10^9\,M_\odot$; NGC\,6166 stellar dynamical modeling \cite{XRISM2025_A2199});
+Centaurus ($M_{\rm BH} \approx 2.0 \times 10^9\,M_\odot$ \cite{XRISM2025_Centaurus});
+Hydra A ($M_{\rm BH} \approx 1.0 \times 10^9\,M_\odot$ \cite{Rose2025});
+Ophiuchus ($M_{\rm BH} \approx 7.0 \times 10^9\,M_\odot$ \cite{Fujita2025});
+and M87 ($M_{\rm BH} = (6.5 \pm 0.7) \times 10^9\,M_\odot$; horizon-scale event horizon dynamics \cite{XRISM2024_M87}).
+
+\paragraph{Statistical Evaluation and Model Comparison}
+Evaluating the Category~A cool-core systems plus A2199 (without ad-hoc cavity correction; $\sigv^{\rm pred} = 67$~\kms) yields $\chi^2 = 0.38 + (67-100)^2/10^2 = 11.1$ (or $\chi^2 = 11.8$ with Perseus at $R=60$~kpc).
+To rigorously benchmark the model, we evaluate empirical baselines via the Akaike Information Criterion (${\rm AIC} = \chi^2 + 2k$) across the four calorimeter-measured systems (H1821+643, Perseus, A1795, A2199):
+\begin{enumerate}
+  \item \textbf{RBIC Torsional Drag Model ($k = 1$; $\alpha_{T,0}$ calibrated on H1821+643):} With $\chi^2 = 11.8$, ${\rm AIC} = 13.8$.
+  \item \textbf{Two-Class Accretion Baseline ($k = 2$; separate empirical means for active/dormant):} Best-fit active-state mean $\bar{\sigv}_{\rm act} \approx 178$~\kms\ and dormant-state mean $\bar{\sigv}_{\rm dorm} \approx 106$~\kms\ yields $\chi^2 = 16.9$ across all four systems (${\rm AIC} = 20.9$, $\Delta{\rm AIC} = +7.1$). This baseline allows a split but has no predictive content for specific velocities or cluster parameters.
+  \item \textbf{$\lambda$-Gated Temperature Model ($\sigv = C\sqrt{k_B T_{\rm ICM} \cdot f_{\rm act}}$, $k = 1$):} Best-fit $C = 78.4$~\kms\,keV$^{-1/2}$ yields $\chi^2 = 43.4$ (${\rm AIC} = 45.4$, $\Delta{\rm AIC} = +31.6$). The severe failure arises because the model over-predicts Perseus ($190$ vs $164$~\kms) while under-predicting H1821+643 ($192$ vs $281$~\kms) and failing on A2199 ($\chi_i^2 = 26$), demonstrating that accretion gating alone without the $M_{\rm BH}^{1/4}$ geometric scaling is insufficient.
+  \item \textbf{Temperature-Proportional Model ($\sigv = C\sqrt{k_B T_{\rm ICM}}$, $k = 1$):} Best-fit $C = 51.5$~\kms\,keV$^{-1/2}$ yields $\chi^2 = 48.1$ (${\rm AIC} = 50.1$, $\Delta{\rm AIC} = +36.3$).
+  \item \textbf{Flat Turbulence Model ($\sigv = \text{const}$, $k = 1$):} Best-fit constant $\sigv = 126.7$~\kms\ yields $\chi^2 = 69.0$ (${\rm AIC} = 71.0$, $\Delta{\rm AIC} = +57.2$).
+\end{enumerate}
+
+\paragraph{Empirical Discrimination of the $M_{\rm BH}^{1/4}$ Scaling and Mass Sensitivity}
+The $M_{\rm BH}^{1/4}$ mass scaling is directly testable against the stronger $M_{\rm BH}^{1/2}$ scaling that would arise if the transport scale $D$ were independent of the throat boundary condition ($r_s$).
+At the baseline mass $M_{\rm BH} = 3.4 \times 10^8\,M_\odot$ for Perseus, the $M_{\rm BH}^{1/2}$ scaling predicts $\sigv^{\rm pred} \approx 89-102$~\kms\ (a $-6.2\sigma$ to $-7.5\sigma$ failure relative to the observed $164 \pm 10$~\kms), whereas $M_{\rm BH}^{1/4}$ predicts $154-169$~\kms\ ($0.46\sigma-0.98\sigma$).
+We caution, however, that this empirical discrimination is sensitive to the assumed black hole mass of NGC\,1275: if an upper-envelope literature mass of $M_{\rm BH} \approx 8 \times 10^8\,M_\odot$ is adopted, the $M_{\rm BH}^{1/4}$ prediction shifts to $209$~\kms\ ($+4.5\sigma$) while $M_{\rm BH}^{1/2}$ predicts $157$~\kms\ ($-0.7\sigma$), eliminating the discrimination. This highlights the vital importance of high-precision dynamical mass determinations for resolving the underlying transport physics.
+
+\subsection{Comparison with Conventional Feedback Channels}
+\label{sec:feedback_comparison}
+
+In the original XRISM analysis \cite{Yamada2026}, two conventional feedback mechanisms
+were considered: quasar-driven radiative winds and radio bubble expansion.
+We do not dismiss these mechanisms; both represent physically established processes in galaxy evolution.
+However, in the specific context of H1821+643, standard implementations encounter specific geometric
+and coupling constraints:
+\begin{itemize}
+  \item \textbf{Radiative Quasar Winds:} Radiative winds typically deposit momentum near the inner
+  accretion boundary ($R \lesssim 5-10$~kpc). Dissipating this energy isotropically into volume-filling
+  turbulence at $R \sim 50-100$~kpc requires transferring $\sim 0.05-0.1\%$ of the bolometric luminosity
+  ($L_{\rm bol} \approx 1.5 \times 10^{47}$~erg\,s$^{-1}$) into diffuse gas kinetic energy, which is
+  substantially higher than typical values observed in radio-quiet quasars ($\lesssim 0.01\%$) \cite{Yamada2026}.
+  \item \textbf{Radio Bubble Expansion:} While intermittent jet activity could in principle leave
+  relic bubbles, deep Chandra X-ray images reveal no detectable cavities or surface brightness
+  depressions down to very low contrast limits \cite{Russell2024}.
+\end{itemize}
+
+Table~\ref{tab:budget} summarizes the energy budget comparison.
+The implied saturation efficiency for Torsional Drag is:
+\begin{equation}
+\begin{split}
+  \eta_{T,0} &= \frac{P_{\rm mech}}{L_{\rm Edd}} \\
+  &\approx \frac{1.0 \times 10^{44}\text{ erg\,s}^{-1}}{3.8 \times 10^{47}\text{ erg\,s}^{-1}}
+   \approx 2.7 \times 10^{-4}.
+\end{split}
+\label{eq:eta_val}
+\end{equation}
+Because Torsional Drag operates as a geometric coupling across the Interval throat, this modest fraction of
+accretion torque is converted directly into dark BEC vorticity and outward acoustic diffusion without requiring
+momentum-driven hydrodynamic shock heating.
+Table~\ref{tab:comparison_matrix} presents a systematic comparison of observable diagnostics distinguishing
+Torsional Drag from competing feedback and hydrodynamic mechanisms.
+
+\begin{table*}[t]
+\centering
+\caption{Diagnostic comparison between Torsional Drag and conventional feedback/hydrodynamic mechanisms in galaxy clusters.}
+\label{tab:comparison_matrix}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.8cm}}
+\toprule
+Mechanism & Primary Energy Source & Radial Profile $\sigv(R)$ & $M_{\rm BH}$ Scaling & $\lambda_{\rm Edd}$ Dependence & Cavity / Morphological Signatures \\
+\midrule
+\textbf{Torsional Drag (RBIC)} & Accretion torque / Kerr geometry & $\propto R^{-1/4}$ (diffusive) & $\propto M_{\rm BH}^{1/4}$ & Step-like: $1 - e^{-\lambda/\lambda_{\rm thresh}}$ & None required (radio-quiet active quasars) \\
+Quasar-Driven Winds & Radiation pressure on dust/gas & $\propto R^{-1/2}$ (momentum-driven) & Weak ($\propto L_{\rm bol}^{1/2}$) & Continuous ($\propto L_{\rm bol}$) & Nuclear outflow cones, central bubbles ($R \le 10$~kpc) \\
+Radio Jet Feedback & Blandford--Znajek Poynting flux & Bipolar / Cavity rims & $\propto M_{\rm BH}$ & Favors low-$\lambda$ ADAF flows & Inflated X-ray cavities, synchrotron lobes, shock rims \\
+Core Sloshing & Subcluster merger tidal torque & Asymmetric / Spiral & Cluster mass $M_{\rm vir}$ & Independent of AGN state & Cold fronts, spiral surface-brightness discontinuities \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table}[h]
+\centering
+\caption{Energy budget comparison for H1821+643 across feedback channels.}
+\label{tab:budget}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l c c >{\raggedright\arraybackslash}p{5.5cm}}
+\toprule
+Mechanism & $P_{\rm mech}$ (erg\,s$^{-1}$) & $P/L_{\rm bol}$ & Observational Status \\
+\midrule
+Thermal wind (standard) & $\sim 10^{43}$ & $\sim 0.01\%$ & Plausible, subdominant at $R \sim 60$~kpc \\
+Radio jet & -- & -- & Undetected in deep imaging \cite{Russell2024} \\
+RBIC Torsional Drag & $\sim 10^{44}$ & $\sim 0.05$--$0.1\%$ & Matches XRISM Resolve measurement \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Observational Predictions}
+\label{sec:predictions}
+%%=============================================================
+
+The Torsional Drag model yields four distinct falsifiable predictions:
+
+\begin{enumerate}
+  \item \textbf{Radial profile $\sigv \propto R^{-1/4}$}: The $R^{-1/4}$ scaling arises from steady
+torsional power injection combined with effective turbulent transport ($D \propto R^{-1/2}$), producing a profile that
+is distinctly shallower than momentum-driven jet or wind outflows ($\sigv \propto R^{-1/2}$).
+Normalized to $\sigv = 281$~\kms\ at $R = 50$~kpc, at $R = 150$~kpc the Torsional Drag model predicts
+$\sigv = 281 \times (50/150)^{1/4} \approx 214$~\kms, whereas a momentum-driven profile drops to
+$\sigv = 281 \times (50/150)^{1/2} \approx 162$~\kms, yielding a separation of $\Delta \sigv \approx 52$~\kms.
+We note that at $z = 0.297$, $1'' \approx 4.4$~kpc, and the XRISM Resolve instrument has a pixel scale of $30'' \approx 132$~kpc
+with a mirror Half-Power Diameter (HPD) of $\sim 1.3' \approx 345$~kpc. Consequently, spatial profiling within H1821+643
+requires forward-modeling spatial deconvolution of the Resolve point spread function (PSF), or multi-pointing mosaic
+observations with long integration times ($\gtrsim 300$~ks) to overcome Poisson noise in the fainter outer core.
+Definitive, spatially resolved mapping of the $R^{-1/4}$ profile down to $< 10$~kpc scales will ultimately be achieved
+by next-generation high-spatial-resolution microcalorimeter missions such as \emph{Athena} X-IFU and \emph{LEM} (Figure~\ref{fig:radial_profile}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{radial_profile.png}
+\caption{Predicted radial profile of the ICM line-of-sight velocity dispersion $\sigma_v(R)$ in H1821+643. The solid blue curve and shaded band depict the RBIC Torsional Drag diffusive transport prediction ($\sigma_v \propto R^{-1/4}$) calibrated to the XRISM Resolve measurement at $R = 50$~kpc (gold point; Yamada et al. \cite{Yamada2026}). The dashed red curve illustrates the steeper momentum-driven wind/jet outflow profile ($\sigma_v \propto R^{-1/2}$). At $R = 150$~kpc, the two mechanisms diverge by $\Delta\sigma_v \approx 52$~\kms, providing a sharp observational discriminant for future spatially resolved calorimeter observations.}
+\label{fig:radial_profile}
+\end{figure}
+
+\item \textbf{AGN activity dependence --- The Eddington Threshold}:
+  The generation of the macroscopic torsion field (Eq.~\ref{eq:pgt_field}) requires
+  a non-zero polarized microstate spin current $J^\mu_{\rm spin}$ at the Interval throat (Assumption A5).
+  This current is sustained only by a radiatively efficient accretion flow.
+  Therefore, Torsional Drag operates efficiently only when the Eddington ratio
+  $\lambda_{\rm Edd} \equiv L_{\rm bol}/L_{\rm Edd} \gtrsim 0.01$, corresponding
+  to the standard thin-disk threshold \cite{Narayan1995}.
+  In active systems like H1821+643 ($\lambda_{\rm Edd} \sim 0.35$) and Perseus ($\lambda_{\rm Edd} \sim 0.02$),
+  the high accretion rate sustains microstate spin polarization ($f_{\rm act} \approx 0.86-1.00$), producing vigorous torsional drag.
+  Intermediate ADAF systems like A1795 ($\lambda_{\rm Edd} \approx 3\times 10^{-3}$, $f_{\rm act} \approx 0.26$) and A2029
+  ($\lambda_{\rm Edd} \approx 10^{-3}$, $f_{\rm act} \approx 0.095$) lie in the transitional regime, where torsional coupling
+  is partially suppressed but remains non-zero.
+  Finally, deeply dormant systems such as M87 ($\lambda_{\rm Edd} \sim 10^{-5}$, $f_{\rm act} \approx 0.001$) exhibit near-total
+  torsional shutoff, where observed gas motions are entirely governed by conventional jet and sloshing mechanics (Figure~\ref{fig:agn_activity}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{agn_activity.png}
+\caption{Normalized torsional drag coupling $\tilde{\alpha}_T / \alpha_{T,0}$ as a function of the Eddington accretion ratio $\lambda_{\rm Edd} \equiv L_{\rm bol}/L_{\rm Edd}$. H1821+643 (active quasar, green) sits near saturation, producing vigorous torsional drag ($\sigma_v = 281$~\kms). Low-Eddington dormant systems (red) show strong suppression of torsional coupling.}
+\label{fig:agn_activity}
+\end{figure}
+
+  \item \textbf{Black hole mass scaling $\sigv \propto M_{\rm BH}^{1/4}$}:
+  Since $r_s = 2GM_{\rm BH}/c^2 \propto M_{\rm BH}$, Eq.~(\ref{eq:sigma_v}) gives
+  $\sigv \propto r_s^{1/4} \propto M_{\rm BH}^{1/4}$ at fixed ICM temperature and
+  observation radius $R$ (Figure~\ref{fig:mass_scaling}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{mass_scaling.png}
+\caption{Predicted scaling of ICM velocity dispersion with black hole mass ($\sigma_v \propto M_{\rm BH}^{1/4}$, at fixed $T_{\rm ICM}$ and $R$) across galaxy cluster cores. The solid curve shows the RBIC prediction calibrated to H1821+643.}
+\label{fig:mass_scaling}
+\end{figure}
+
+  \item \textbf{Turbulence isotropy on core scales}:
+  While the near-throat torsional potential is axisymmetric ($\mathbf{T} \propto \mathbf{J}\times\mathbf{r}/r^3$),
+  on cluster-core scales ($R \sim 50$~kpc $\gg \xi_{\rm vortex}$) the quantized BEC vortex lines
+  reconnect into an isotropic quantum vortex tangle. The resulting turbulent energy transfer
+  to the baryonic gas is predicted to be quasi-isotropic across the core, in sharp contrast
+  to the highly collimated, bipolar velocity fields characteristic of relativistic radio jets.
+
+\end{enumerate}
+
+%%=============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have presented a geometric framework for anomalous ICM turbulence
+in radio-quiet quasar clusters. By linking the propagating Poincar\'e
+gauge torsion sourced at an active Interval throat to the vorticity of an ultralight
+BEC dark fluid, RBIC Torsional Drag provides a physical mechanism capable of supplying
+the observed mechanical power budget ($P_{\rm mech} \approx 10^{44}$~erg\,s$^{-1}$)
+in H1821+643 with a modest saturation efficiency ($\eta_{T,0} \approx 2.7 \times 10^{-4}$).
+The model yields specific predictions for radial profiles ($\sigv \propto R^{-1/4}$) and
+accretion-state thresholds that are distinguishable from standard jet and wind feedback,
+providing a clear roadmap for observational tests with future high-resolution X-ray spectroscopy.
+
+\begin{thebibliography}{99}
+
+\bibitem{Sarazin1988}
+C.L. Sarazin, X-ray Emission from Clusters of Galaxies, Cambridge University Press, Cambridge, 1988.
+
+\bibitem{McNamara2007}
+B.R. McNamara, P.E.J. Nulsen, Heating Hot Atmospheres with Active Galactic Nuclei, Annu. Rev. Astron. Astrophys. 45 (2007) 117-175. doi:10.1146/annurev.astro.45.051806.110625.
+
+\bibitem{Fabian2012}
+A.C. Fabian, Observational Evidence of Active Galactic Nuclei Feedback, Annu. Rev. Astron. Astrophys. 50 (2012) 455-489. doi:10.1146/annurev-astro-081811-125521.
+
+\bibitem{Liu2024}
+W. Liu, M. Sun, G.M. Voit, et al., X-ray cool core remnants heated by strong radio AGN feedback, Mon. Not. R. Astron. Soc. 531 (2024) 2063-2078. doi:10.1093/mnras/stae1285.
+
+\bibitem{Harrison2025}
+C.M. Harrison, C. Ramos Almeida, Observational Tests of Active Galactic Nuclei Feedback: A Review, Galaxies 12 (2025) 17. doi:10.3390/galaxies12010017.
+
+\bibitem{Yamada2026}
+S. Yamada, S. Ueda, H. Noda, Y. Fujita, et al., Vigorous turbulence driven by quasar-mode feedback in a cluster core, Nature Astron. (2026). doi:10.1038/s41550-026-02939-x.
+
+\bibitem{Russell2024}
+H.R. Russell, P.E.J. Nulsen, A.C. Fabian, et al., A cooling flow around the low-redshift quasar H1821+643, Mon. Not. R. Astron. Soc. 528 (2024) 1863--1878. doi:10.1093/mnras/stae026.
+
+\bibitem{Mani2026}
+S.R. Mani, Relativistic Bose Interval Cosmology: Foundations, Vacuum Thermodynamics, and Observational Synthesis, SSRN Electronic Journal (2026). doi:10.2139/ssrn.7656002.
+
+\bibitem{MorrisThorne1988}
+M.S. Morris, K.S. Thorne, Wormholes in spacetime and their use for interstellar travel: A tool for teaching general relativity, Am. J. Phys. 56 (1988) 395-412. doi:10.1119/1.15620.
+
+\bibitem{Hehl1976}
+F.W. Hehl, P. von der Heyde, G.D. Kerlick, J.M. Nester, General Relativity with Spin and Torsion: Foundations and Prospects, Rev. Mod. Phys. 48 (1976) 393-416. doi:10.1103/RevModPhys.48.393.
+
+\bibitem{Hehl1980}
+F.W. Hehl, Four lectures on Poincar\'e gauge field theory, in: Cosmology and Gravitation, Plenum Press, 1980, pp. 5-61.
+
+\bibitem{Hayashi1979}
+K. Hayashi, T. Shirafuji, Gravity from Poincar\'e Gauge Theory of the Fundamental Particles, Phys. Rev. D 19 (1979) 3524-3553. doi:10.1103/PhysRevD.19.3524.
+
+\bibitem{Blagojevic2002}
+M. Blagojevi\'c, Gravitation and Gauge Symmetries, Institute of Physics Publishing, Bristol, 2002.
+
+\bibitem{Sezgin1980}
+E. Sezgin, P. van Nieuwenhuizen, New ghost-free gravity Lagrangians with propagating torsion, Phys. Rev. D 21 (1980) 3269-3280. doi:10.1103/PhysRevD.21.3269.
+
+\bibitem{Yo1999}
+H.J. Yo, J.M. Nester, Hamiltonian analysis of the Poincaré gauge theory: Higher spin modes, Int. J. Mod. Phys. D 8 (1999) 459-479. doi:10.1142/S0218271899000350.
+
+\bibitem{Sur2015}
+S. Sur, Torsion and the Modified Measure Approach to Cosmology, Class. Quantum Grav. 32 (2015) 195003. doi:10.1088/0264-9381/32/19/195003.
+
+\bibitem{Narayan1995}
+R. Narayan, I. Yi, Advection-dominated Accretion: A Self-similar Solution, Astrophys. J. 444 (1995) 231-243. doi:10.1086/175599.
+
+\bibitem{XRISM2024_M87}
+XRISM Collaboration, A XRISM/Resolve View of the Dynamics in the Hot Gaseous Atmosphere of M87, Astrophys. J. 998 (2026) 210. doi:10.3847/1538-4357/ae2c5c.
+
+\bibitem{Madelung1927}
+E. Madelung, Quantentheorie in hydrodynamischer Form, Z. Phys. 40 (1927) 322-326. doi:10.1007/BF01400372.
+
+\bibitem{Vinen1957}
+W.F. Vinen, Mutual friction in a heat current in liquid helium II. I. Experiments on steady heat currents, Proc. R. Soc. Lond. A 240 (1957) 114--127.
+
+\bibitem{Vinen2002}
+W.F. Vinen, J.J. Niemela, Quantum turbulence, J. Low Temp. Phys. 128 (2002) 167--231.
+
+\bibitem{Hitomi2016}
+Hitomi Collaboration, F. Aharonian, et al., The quiescent intracluster medium in the core of the Perseus cluster, Nature 535 (2016) 117--121. doi:10.1038/nature18627.
+
+\bibitem{Sarkar2026}
+A. Sarkar, et al., XRISM Observations of Abell 1795: Evidence for Low Turbulence and Resonant Scattering, arXiv:2606.08097 (2026). doi:10.48550/arXiv.2606.08097.
+
+\bibitem{Audard2025}
+M. Audard, et al., XRISM Reveals Low Nonthermal Pressure in the Core of the Hot, Relaxed Galaxy Cluster A2029, Astrophys. J. Lett. 982 (2025) L5. doi:10.3847/2041-8213/adb8e2.
+
+\bibitem{Majumder2026}
+A. Majumder, et al., Spectrally Resolved Gas Kinematics in Cygnus A: XRISM Detects AGN Jet-induced Velocity Dispersion in Multi-temperature Gas, arXiv:2512.10167 (2026).
+
+\bibitem{XRISM2025_A2199}
+K. Suda, et al. (XRISM Collaboration), XRISM Reveals a Kinematically Coherent Core System of the Nearby Cool-Core Cluster Abell 2199, arXiv:2607.06977 (2026). doi:10.48550/arXiv.2607.06977.
+
+\bibitem{Gentile2007}
+G. Gentile, et al., The radio galaxy 3C 338 in the cluster Abell 2199, Astrophys. J. 659 (2007) 225--240. doi:10.1086/512061.
+
+\bibitem{XRISM2025_Centaurus}
+XRISM Collaboration, The bulk motion of gas in the core of the Centaurus galaxy cluster, Nature 638 (2025) 604--609. doi:10.1038/s41586-024-08502-3.
+
+\bibitem{Rose2025}
+T. Rose, B.R. McNamara, J. Meunier, A.C. Fabian, et al., A XRISM Observation of the Archetypal Radio-Mode Feedback System Hydra-A: Measurements of Atmospheric Motion and Constraints on Turbulent Dissipation, Astrophys. J. 981 (2025) 45. doi:10.3847/1538-4357/ad9a6e.
+
+\bibitem{Fujita2025}
+Y. Fujita, K. Fukushima, K. Sato, Y. Fukazawa, M. Kondo, XRISM Observation of the Ophiuchus Galaxy Cluster: Quiescent Velocity Structure in the Dynamically Disturbed Core, Publ. Astron. Soc. Jpn. (2025). arXiv:2507.00126.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,227 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{jcappub}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{bm}
+
+\title{\textbf{Pre-Recombination Sound-Horizon Reduction, Cosmic Shear Concordance, and Local Distances in Relativistic Bose Interval Cosmology}}
+
+\author[a]{Shakti Rao Mani}
+\affiliation[a]{School of Sciences, Indira Gandhi National Open University, Maidan Garhi, New Delhi, 110068, India}
+\emailAdd{shaktimanibhu@gmail.com}
+
+\abstract{
+Late-time dynamical dark energy models that shut off prior to recombination preserve the sound horizon $r_{\rm drag} \approx 147.2\;\mathrm{Mpc}$ and are therefore mathematically locked to $H_0 \approx 67.5\text{--}68.5\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ by Planck and DESI DR2 BAO constraints. In this work, we conduct a real-data synthesis within Relativistic Bose Interval Cosmology (RBIC) bridging pre-recombination sound-horizon reduction, current multi-probe constraints, and Stage-IV forecasts. First, using the full $1701\times 1701$ STAT+SYS covariance of Pantheon+SH0ES, we audit local late-time mechanisms and rule out both an all-sky magnitude dipole ($\Delta\chi^2 = -3.54$, $1.00\sigma$, $\Delta\mathrm{BIC}=+18.58$) and a Hubble-flow $M_B$ step at $z>0.01$ ($\Delta M_B = +0.0397 \pm 0.0191\;\mathrm{mag}$ at $z_t=0.02$, $\Delta\mathrm{BIC}=+3.02$), isolating the $+0.1905\pm0.0298\;\mathrm{mag}$ ($6.40\sigma$) discrepancy to Rung~2 ($z\lesssim 0.01$), consistent with one-step meta-analyses. Second, we test a pre-recombination Early-RBIC phase—parameterized identically to standard $n=3$ Early Dark Energy via \texttt{CAMB}'s \texttt{AxionEffectiveFluid} ($w_n=0.5, \theta_i=2.8$), with a first-principles mapping from underlying RBIC parameters deferred—using \texttt{Cobaya} \texttt{bobyqa} minimization and full MCMC sampling against Planck 2018 TT/TE/EE, CMB lensing, DESI DR2 BAO, and Pantheon+. Without SH0ES, Early-RBIC yields $H_0 = 69.59\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($r_{\rm drag} = 144.89\;\mathrm{Mpc}$, $\Delta\chi^2 = -1.37$, $\Delta\mathrm{BIC}=+14.10$). Including the SH0ES prior ($H_0 = 73.04 \pm 1.04$), Early-RBIC reaches $H_0 = 71.59\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($r_{\rm drag} = 141.31\;\mathrm{Mpc}$, $f_{\rm EDE}=0.0630$, $z_c=4981$) with $\Delta\chi^2 = -17.38$ ($3.76\sigma$, $\Delta\mathrm{AIC}=-13.38$, $\Delta\mathrm{BIC}=-1.92$, driven primarily by reconciling the SH0ES term from $\chi^2_{\rm SH0ES}=18.99$ to $1.93$), while an approximately converged MCMC chain ($11{,}894$ post-burn-in samples, $R-1 \approx 0.033\text{--}0.070$, $\mathrm{ESS}=283$) yields $H_0 = 71.52 \pm 0.80\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $r_{\rm drag} = 141.55 \pm 1.55\;\mathrm{Mpc}$. Third, evaluating the 4-bin KiDS-Legacy DR5 shear variance with calibrated \texttt{CAMB} \texttt{HMCode 2020} (\texttt{mead2020}) nonlinear power shows that Early-RBIC ($S_{8,\rm lin}=0.8311$, $1.0\sigma$ from KiDS-Legacy's $0.815^{+0.016}_{-0.021}$) incurs no severe clustering penalty: $\chi^2_{\rm KiDS} = 1.75$ vs.\ $\Lambda$CDM (+SH0ES) $\chi^2_{\rm KiDS} = 1.04$ ($\Delta\chi^2_{\rm KiDS} = +0.72$ unrounded, $<1\sigma$), yielding a joint $\Delta\chi^2_{\rm total} = -16.67$ ($3.67\sigma$, $\Delta\mathrm{AIC}=-12.67$, $\Delta\mathrm{BIC}=-1.20$). While the 4-bin diagonal shear variance provides only an illustrative lower limit on a phenomenological BEC Jeans cutoff $P_{\rm mixed}(k) = P_{\rm CDM}(k)[1 - f_{\rm BEC} + f_{\rm BEC}/(1+(k/k_\star)^2)]^2$ due to inter-bin correlations, physical Lyman-$\alpha$ forest and CMB+LSS constraints enforce $k_\star \gg 10\;h\,\mathrm{Mpc}^{-1}$ for $f_{\rm BEC}=1$ and restrict light BEC fractions to $f_{\rm BEC} \lesssim 0.02\text{--}0.05$. Finally, Early-RBIC produces subtle fractional CMB residuals ($|\Delta C_\ell^{TT}/C_\ell^{TT}| \le 1.59\%$ and $|\Delta C_\ell^{EE}/C_\ell^{EE}| \le 3.19\%$ for $\ell \ge 30$, remaining $\lesssim 1.5\%$ across $\ell = 100\text{--}3000$), offering consistency targets for Stage-IV CMB and weak-lensing surveys.
+}
+
+\keywords{Hubble tension, Early dark energy, Cosmic shear, KiDS-Legacy DR5, DESI DR2, Bose--Einstein condensate, Stage-IV cosmology}
+
+\begin{document}
+\maketitle
+\flushbottom
+
+\section{Introduction}\label{sec:intro}
+
+The flat $\Lambda$CDM paradigm faces a persistent $H_0$ tension between early-universe CMB inference ($H_0 = 67.36 \pm 0.54\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ \cite{Planck2020}) and the Cepheid-calibrated local distance ladder ($H_0 = 73.04 \pm 1.04\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ \cite{Riess2022}). While recent cosmic-shear analyses such as KiDS-Legacy DR5 ($S_8 = 0.815^{+0.016}_{-0.021}$ \cite{Wright2025}) have reduced the $\Lambda$CDM--Planck $S_8 \equiv \sigma_8\sqrt{\Omega_m/0.3}$ discrepancy below $1\sigma$ (compared with earlier weak-lensing surveys \cite{DiValentino2021}), early-universe $H_0$ solutions generically elevate $\omega_c$ and $n_s$, pushing $S_{8,\rm lin}$ upward and re-introducing clustering tension \cite{Hill2020}. Comprehensive taxonomies of proposed solutions \cite{DiValentino2021,HuWang2023} and recent meta-analyses \cite{Perivolaropoulos2024} highlight two sharp structural facts:
+\begin{enumerate}
+    \item \textbf{Distance Ladder vs.\ One-Step Split:} Splitting non-CMB $H_0$ determinations into 20 distance-ladder measurements ($H_0 = 72.8 \pm 0.5\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$) and 33 one-step measurements independent of both the distance ladder and the sound horizon ($H_0 = 68.3 \pm 0.5\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ after removing two known systematics-affected outliers) reveals a Kolmogorov--Smirnov separation at $p = 10^{-4}$ \cite{Perivolaropoulos2024}.
+    \item \textbf{Early vs.\ Late Sound-Horizon Constraint:} Because Planck constrains $\theta_* = r_s/D_M$ to $0.03\%$ and DESI DR2 BAO constrains $r_{\rm drag} H_0$, any purely late-time dark energy modification that shuts off before recombination keeps $r_{\rm drag} \approx 147.2\;\mathrm{Mpc}$ fixed and cannot raise $H_0$ into the SH0ES range \cite{Mani2026_Foundations,KnoxMillea2020}.
+\end{enumerate}
+
+In our foundational Modified Measure Theory--Bose--Einstein Condensate (MMT--BEC) work \cite{Mani2026_Foundations}, we demonstrated this explicitly: late-time Boltzmann-damped dark energy ($\exp[-\xi_{\rm RB}(E-1)]$) improves the DESI DR2 + SN fit ($\Delta\chi^2 = -10.40$ to $-19.56$ across supernova suites, with phantom crossing at $z_{\rm ph} \approx 0.51$, closely matching the $z \sim 0.49$ transition found in cumulative $H(z)$ binning \cite{HuWang2023}), yet leaves $r_{\rm drag} = 147.19 \pm 0.22\;\mathrm{Mpc}$ and $H_0 = 67.67 \pm 0.59\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$.
+
+Accordingly, a genuine cosmological resolution within RBIC must answer two questions with exact likelihood computations rather than heuristic decompositions:
+\begin{enumerate}
+    \item Can any local late-time effect (a sky dipole or a Hubble-flow $M_B$ transition) account for the $H_0$ gap in Pantheon+SH0ES under the full STAT+SYS covariance?
+    \item Can an \emph{early-time} pre-recombination MMT--BEC phase reduce $r_{\rm drag}$ enough to reconcile Planck 2018, DESI DR2, Pantheon+, and SH0ES—and does it remain naturally concordant with KiDS-Legacy DR5 cosmic shear without requiring anomalous dark matter suppression?
+\end{enumerate}
+We answer both questions directly below using exact generalized least squares on Pantheon+SH0ES and full \texttt{CAMB}/\texttt{Cobaya} \texttt{bobyqa} minimizations.
+
+\section{Null Audit of Local Late-Time Mechanisms on Pantheon+SH0ES}\label{sec:pantheon_audit}
+
+Before introducing early-universe physics, we test whether local late-time effects—specifically a low-redshift absolute-magnitude transition $M_B(z)$ or an anisotropic sky dipole in $H_0$—can explain the discrepancy in the real Pantheon+SH0ES dataset \cite{Brout2022,Riess2022} using the full $1701\times 1701$ STAT+SYS covariance matrix $\mathbf{C}$.
+
+For a flat $\Lambda$CDM background $\mu_{\Lambda\mathrm{CDM}}(z, z_{\rm hel}; \Omega_m, H_0=67.36)$, we form the residual vector $\mathbf{y} = \mathbf{m}_b^{\rm corr} - \bm{\mu}_{\Lambda\mathrm{CDM}}$ and evaluate the exact generalized least-squares (GLS) $\chi^2 = (\mathbf{y} - \mathbf{X}\bm{\beta})^T \mathbf{C}^{-1} (\mathbf{y} - \mathbf{X}\bm{\beta})$. In the Hubble-flow sample ($z_{\rm HD} > 0.01$, $N = 1590$), baseline flat $\Lambda$CDM yields $\Omega_m = 0.3315$, $M_B = -19.4349 \pm 0.0038\;\mathrm{mag}$, and $\chi^2 = 1402.92$.
+
+\begin{table}[tbp]
+\centering
+\caption{Exact GLS tests on Pantheon+SH0ES using the full STAT+SYS covariance matrix. Only the Rung-2 Cepheid calibrator offset ($z \lesssim 0.01$) carries the $+0.1905\;\mathrm{mag}$ ($6.40\sigma$) Hubble tension.}
+\label{tab:pantheon_audit}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccc}
+\toprule
+\textbf{Model / Hypothesis} & \textbf{Best-Fit Amplitude} & $\Delta\chi^2$ & \textbf{Sig.} & $\Delta\mathrm{AIC}$ & $\Delta\mathrm{BIC}$ \\
+\midrule
+Calibrator vs.\ HF offset ($N=1657, N_{\rm cal}=77$) & $\Delta M_B = +0.1905 \pm 0.0298\;\mathrm{mag}$ ($H_0^{\rm local}=73.53$) & $-40.99$ & $6.40\sigma$ & $-38.99$ & $-33.58$ \\
+Hubble-flow $M_B$ step ($z_t = 0.02$, $N_{\rm low}=154$) & $\Delta M_B = +0.0397 \pm 0.0191\;\mathrm{mag}$ & $-4.35$ & $2.08\sigma$ & $-2.35$ & $+3.02$ \\
+Hubble-flow $M_B$ step ($z_t \in [0.03, 0.25]$) & $|\Delta M_B| \le 0.016\;\mathrm{mag}$ & $-1.98$ to $-0.06$ & $<1.4\sigma$ & $>0$ & $>+5.3$ \\
+All-sky RA/DEC magnitude dipole (3 d.o.f.) & $|d| = 0.0215\;\mathrm{mag}$ ($\delta H_0/H_0 \approx 0.99\%$) & $-3.54$ & $1.00\sigma$ & $+2.46$ & $+18.58$ \\
+Low-$z$ $1/z$ bulk-flow dipole (3 d.o.f.) & $v_{\rm bulk} = 124.9\;\mathrm{km\,s^{-1}}$ & $-10.45$ & $2.43\sigma$ & $-4.45$ & $+11.67$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+As summarized in Table~\ref{tab:pantheon_audit} and Figure~\ref{fig:pantheon_audit}, all local Hubble-flow mechanisms fail to bridge the tension:
+\begin{itemize}
+    \item \textbf{Sky Dipole Ruled Out:} An all-sky dipole yields $|d| = 0.0215\;\mathrm{mag}$ ($\sim 1\%$ in $H_0$, direction $(\mathrm{RA},\mathrm{DEC})=(50.4^\circ, 61.1^\circ)$) with $\Delta\chi^2 = -3.54$ ($1.00\sigma$, $\Delta\mathrm{BIC}=+18.58$). A $1/z$ peculiar-velocity dipole yields $v_{\rm bulk} = 124.9\;\mathrm{km\,s^{-1}}$ ($\Delta\mathrm{BIC}=+11.67$). Neither explains the isotropic $8.4\%$ $H_0$ discrepancy.
+    \item \textbf{Hubble-Flow $M_B$ Step Insufficient:} Scanning $z_t \in [0.02, 0.25]$ finds at most $\Delta M_B = +0.0397 \pm 0.0191\;\mathrm{mag}$ at $z_t = 0.02$ ($\Delta\mathrm{BIC}=+3.02$), far smaller than the $+0.1905\;\mathrm{mag}$ offset required.
+    \item \textbf{Rung-2 Localization:} Including the $77$ Cepheid calibrators reveals the full $+0.1905 \pm 0.0298\;\mathrm{mag}$ ($6.40\sigma$) step strictly between Rung~2 ($z\lesssim 0.01$, $D \lesssim 40\;\mathrm{Mpc}$) and the Hubble flow—confirming Perivolaropoulos's finding \cite{Perivolaropoulos2024} that any local resolution must act on Rung~2 (or else the true cosmological resolution lies in pre-recombination $r_{\rm drag}$ physics).
+\end{itemize}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig1_pantheon_dipole_mb_audit.png}
+    \caption{Real-data audit on Pantheon+SH0ES (full $1701\times 1701$ STAT+SYS covariance). (a) Hubble-flow $M_B$ step scan across $z_t \in [0.02, 0.25]$ vs.\ the Rung-2 calibrator offset ($+0.1905\pm0.0298\;\mathrm{mag}$, $6.40\sigma$). (b) $\Delta\chi^2$ and $\Delta\mathrm{BIC}$ comparison showing that all-sky dipoles and $z>0.01$ steps are statistically disfavored on BIC.}
+    \label{fig:pantheon_audit}
+\end{figure}
+
+\section{Past Phase (CMB): Pre-Recombination Sound-Horizon Reduction in Early-RBIC}\label{sec:early_rbic}
+
+In the MMT--BEC action \cite{Mani2026_Foundations}, the dimensionless measure-to-metric ratio $\chi \equiv \Phi/\sqrt{-g} = |\Psi_I|^2/\rho_0$ governs the effective gravitational coupling $G_{\mu\nu}(\Gamma) = \kappa^2[T_{\mu\nu}^{(m)} + \chi^{-1} T_{\mu\nu}^{\rm (BEC)}]$. While the late-time Boltzmann factor $\exp[-\xi_{\rm RB}(E-1)]$ activates dark energy at $z \lesssim 1$, an ultralight scalar condensate $\Psi_I$ generically undergoes a pre-recombination dynamical phase when $H(z) \sim m_{\rm eff}$ near matter--radiation equality ($z_c \sim 3500\text{--}5500$), injecting a transient fractional energy density $f_{\rm EDE}(z_c)$ before redshifting away as $w_n = (n-1)/(n+1)$ \cite{Poulin2019}.
+
+We parameterize the Early-RBIC condensate phase using \texttt{CAMB}'s canonical \texttt{AxionEffectiveFluid} module ($w_n = 0.5$, $\theta_i = 2.8$, sampling $f_{\rm EDE} \in [0, 0.18]$ and $z_c \in [1500, 6500]$ for minimization and $z_c \in [2500, 6500]$ for MCMC). At the background and linear perturbation level evaluated here, this parameterization is phenomenologically equivalent to standard $n=3$ Early Dark Energy \cite{Poulin2019}; a first-principles derivation mapping $(f_{\rm EDE}, z_c)$ directly onto the late-time MMT--BEC parameters $(\gamma_T, \xi_{\rm RB})$ is deferred to future work. We perform exact \texttt{Cobaya} \texttt{bobyqa} minimizations for both Early-RBIC and flat $\Lambda$CDM on the identical six-likelihood suite: Planck 2018 low-$\ell$ $TT$/$EE$, Planck 2018 high-$\ell$ \texttt{plik} TTTEEE (\texttt{lite\_native}), Planck 2018 CMB lensing (\texttt{native}), DESI DR2 BAO, and Pantheon+ SN, both without and with the SH0ES prior ($H_0 = 73.04 \pm 1.04\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$).
+
+\begin{table}[tbp]
+\centering
+\caption{Exact \texttt{Cobaya} \texttt{bobyqa} minimization results for Early-RBIC ($w_n=0.5$, 2 extra parameters: $f_{\rm EDE}, z_c$) vs.\ flat $\Lambda$CDM on Planck 2018 TT/TE/EE + Lensing + DESI DR2 BAO + Pantheon+, without and with SH0ES.}
+\label{tab:early_rbic}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Suite / Model} & $\chi^2_{\min}$ & $\Delta\chi^2$ & \textbf{Sig.} & $\Delta\mathrm{AIC}$ & $\Delta\mathrm{BIC}$ & $H_0$ & $r_{\rm drag}$ [Mpc] & $f_{\rm EDE}$ & $z_c$ & $S_{8,\rm lin}$ \\
+\midrule
+No SH0ES: $\Lambda$CDM & $2433.75$ & $0.00$ & --- & $0.00$ & $0.00$ & $68.16$ & $147.44$ & $0$ & --- & $0.8128$ \\
+No SH0ES: Early-RBIC & $2432.38$ & $-1.37$ & $0.67\sigma$ & $+2.63$ & $+14.10$ & $69.59$ & $144.89$ & $0.0274$ & $4203$ & $0.8198$ \\
+\midrule
++ SH0ES: $\Lambda$CDM & $2453.16$ & $0.00$ & --- & $0.00$ & $0.00$ & $68.51$ & $147.59$ & $0$ & --- & $0.8046$ \\
++ SH0ES: Early-RBIC & $2435.78$ & $-17.38$ & $3.76\sigma$ & $-13.38$ & $-1.92$ & $71.59$ & $141.31$ & $0.0630$ & $4981$ & $0.8311$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:early_rbic} and Figures~\ref{fig:mcmc_triangle} and~\ref{fig:early_rbic}(a) demonstrate three key results:
+\begin{enumerate}
+    \item \textbf{Without SH0ES:} Early-RBIC is only marginally preferred in raw likelihood ($\Delta\chi^2 = -1.37$, $0.67\sigma$, improving DESI DR2 BAO $\chi^2$ from $14.18$ to $12.43$ and CMB $\chi^2$ from $1014.33$ to $1014.18$) and is strongly penalized on BIC ($\Delta\mathrm{BIC} = +14.10$), raising $H_0$ modestly to $69.59\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($r_{\rm drag} = 144.89\;\mathrm{Mpc}$). We note as a limitation that this analysis uses Planck 2018 \texttt{plik\_lite}; recent ground-based CMB polarization analyses (e.g.\ ACT DR6 and SPT-3G) generally place even tighter upper bounds on $f_{\rm EDE}$ in the absence of SH0ES, further confirming that CMB+BAO data alone do not favor pre-recombination injection.
+    \item \textbf{With SH0ES (Prior-Driven Improvement):} Including SH0ES reduces total $\chi^2_{\min}$ from $2453.16$ to $2435.78$ ($\Delta\chi^2 = -17.38$, $3.76\sigma$ for 2 d.o.f., $p = 1.68\times 10^{-4}$), yielding $\Delta\mathrm{AIC} = -13.38$ and a weak/inconclusive $\Delta\mathrm{BIC} = -1.92$ ($N_{\rm eff} \approx 2284$). Importantly, almost the entire improvement comes from relieving the SH0ES tension ($\chi^2_{\rm SH0ES}: 18.99 \to 1.93$, $\Delta\chi^2_{\rm SH0ES} = -17.05$). By contrast, the combined non-SH0ES datasets (Planck + DESI DR2 + Pantheon+) improve by a net $\Delta\chi^2 = -0.33$, comprising $\Delta\chi^2_{\rm CMB} = -0.84$ ($1016.90 \to 1016.06$), $\Delta\chi^2_{\rm BAO} = +0.23$ ($11.15 \to 11.38$), and $\Delta\chi^2_{\rm SN} = +0.28$ ($1406.12 \to 1406.40$).
+    \item \textbf{Full MCMC Bayesian Posterior Constraints:} Sampling the 9-dimensional parameter space in \texttt{Cobaya} ($11{,}894$ post-20\%-burn-in accepted rows, total weight $19{,}560$, effective sample size $\mathrm{ESS} = 283$, split-$R-1 \approx 0.033\text{--}0.070$) yields an approximately converged posterior with 1D marginalized $68\%$ CL bounds: $H_0 = 71.52 \pm 0.80\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ ($95\%$ CL: $[70.0, 73.0]$ with mildly non-Gaussian tails), $r_{\rm drag} = 141.55 \pm 1.55\;\mathrm{Mpc}$, $f_{\rm EDE}(z_c) = 0.060 \pm 0.015$ ($95\%$ CL: $[0.030, 0.088]$), $\Omega_m = 0.2978 \pm 0.0035$, $n_s = 0.9894 \pm 0.0060$, and $S_{8,\rm lin} = 0.8311 \pm 0.0111$. Because the transition redshift posterior abuts the upper prior bound ($z_c \le 6500$, corresponding to $\log_{10} a_c \ge -3.81$), yielding $z_c = 5424^{+740}_{-530}$ ($z_c > 4390$ at $95\%$ CL; $\log_{10} a_c \approx -3.73$), we report $z_c$ as prior-bounded near matter--radiation equality rather than an unconstrained Gaussian detection (higher-cutoff extensions up to $z_c \le 15{,}000$, i.e.\ $\log_{10} a_c \ge -4.18$, have not yet reached convergence in the extended chain and may shift $H_0$ and $f_{\rm EDE}$). Consistent with canonical EDE benchmarks (Table~\ref{tab:ede_benchmark}), the non-zero $f_{\rm EDE}$ posterior is strictly SH0ES-prior-driven rather than an independent CMB+BAO detection, though updated here with DESI DR2 BAO ($r_{\rm drag} H_0 \approx 10115\;\mathrm{km\,s^{-1}}$) and Pantheon+ STAT+SYS covariance.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Benchmark comparison of our Early-RBIC ($n=3$ EDE) results against canonical EDE literature benchmarks, converted to common $z_c$ and $\log_{10} a_c \equiv -\log_{10}(1+z_c)$ conventions. Best-fit (bf) values are distinguished from marginalized MCMC limits.}
+\label{tab:ede_benchmark}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+\textbf{Study} & \textbf{Dataset Suite} & $H_0$ [$\mathrm{km\,s^{-1}\,Mpc^{-1}}$] & $f_{\rm EDE}$ & $z_c$ & $\log_{10} a_c$ & $S_8$ / Key Finding \\
+\midrule
+Poulin et~al.\ (2019) \cite{Poulin2019} & Planck 15 + BOSS + Pantheon + SH0ES18 & $70.6 \pm 1.3$ (bf $71.6$) & $0.050^{+0.024}_{-0.019}$ (bf $0.058$) & $\approx 5457$ (bf $4965$) & $-3.737^{+0.110}_{-0.094}$ (bf $-3.696$) & $S_8=0.838\pm0.015$; $\Delta\chi^2=-14.5$ \\
+Hill et~al.\ (2020) \cite{Hill2020} & Planck 18 + CMBLens + BOSS + SNIa + SH0ES19 & $70.98 \pm 1.05$ (bf $71.15$) & $0.098 \pm 0.032$ (bf $0.105$) & $\approx 4266$ & $-3.63^{+0.10}_{-0.17}$ & $S_8=0.837\pm0.013$; $\Delta\chi^2=-14.1$ \\
+Hill et~al.\ (2020) \cite{Hill2020} & Planck 18 + BOSS + DES Y1 + KiDS/HSC (no SH0ES) & $68.92^{+0.57}_{-0.59}$ & $<0.060$ ($95\%$ CL) & $>1905$ & $<-3.28$ & $S_8=0.8074\pm0.0089$; no EDE pref. \\
+\textbf{This Work (no SH0ES)} & Planck 18 + DESI DR2 + Pantheon+ & $69.59$ (bf) & $0.0274$ (bf) & $4203$ (bf) & $-3.624$ (bf) & $\Delta\chi^2 = -1.37$, $\Delta\mathrm{BIC}=+14.10$ \\
+\textbf{This Work (+ SH0ES)} & Planck 18 + DESI DR2 + Pantheon+ + SH0ES22 & $71.52 \pm 0.80$ (bf $71.59$) & $0.060 \pm 0.015$ (bf $0.063$) & $5424^{+740}_{-530}$ (bf $4981$) & $-3.73^{+0.04}_{-0.06}$ (bf $-3.697$) & $\Delta\mathrm{BIC}=-1.92$; $1.0\sigma$ vs.\ KiDS-DR5 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{fig4_early_rbic_mcmc_triangle.png}
+    \caption{Full \texttt{Cobaya} MCMC 2D posterior distributions ($68\%$ and $95\%$ CL contours) and 1D marginalized probability densities for Early-RBIC constrained by Planck 2018 ($TT/TE/EE$ lite + lensing) + DESI DR2 BAO + Pantheon+ + SH0ES.}
+    \label{fig:mcmc_triangle}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig2_early_rbic_h0_cmb_s4.png}
+    \caption{(a) Sound-horizon reduction trajectory from \texttt{Cobaya} \texttt{bobyqa} minima (`LCDM` and `Early-RBIC` with SH0ES) compared with SH0ES \cite{Riess2022}. (b) Fractional CMB residuals $\Delta C_\ell^{TT}/C_\ell^{TT}$ ($\max 1.59\%$ for $\ell \ge 30$) and $\Delta C_\ell^{EE}/C_\ell^{EE}$ ($\max 3.19\%$ for $\ell \ge 30$, remaining $\lesssim 1.5\%$ across $\ell = 100\text{--}3000$) between Early-RBIC (+SH0ES) and $\Lambda$CDM (+SH0ES).}
+    \label{fig:early_rbic}
+\end{figure}
+
+\section{Current Phase Bridge: KiDS-Legacy DR5 Calibration and BEC Jeans Constraints}\label{sec:s8_bridge}
+
+A standard critique of canonical EDE \cite{Hill2020,Goldstein2023} is that raising $H_0$ via larger $\omega_c$ and $n_s$ elevates linear matter clustering: in our Early-RBIC (+SH0ES) minimum, $S_{8,\rm lin} = 0.8311$ (Table~\ref{tab:early_rbic}). However, the recent KiDS-Legacy DR5 cosmic-shear analysis ($13.5\times 10^6$ galaxies) measures $S_8 = 0.815^{+0.016}_{-0.021}$ \cite{Wright2025}, placing Early-RBIC at a $1.0\sigma$ offset ($(0.8311 - 0.815)/0.016 = 1.006\sigma$ using the relevant upper uncertainty). Note that because the published KiDS-Legacy $S_8$ value is inferred assuming flat $\Lambda$CDM, direct projection onto an EDE cosmology is an approximation. As an analytic consistency check (rather than a full tomographic COSEBIs/$\xi_\pm$ likelihood pipeline), we evaluate the 4-bin KiDS-Legacy DR5 real-space aperture excess shear variance ($\theta \in \{0.25^\circ, 0.5^\circ, 1.0^\circ, 2.0^\circ\}$, combined redshift bins 4--6, $n(z)$ histograms, and diagonal variance errors originally compiled from the public KiDS catalog in \cite{Mani2026_Foundations}, without intrinsic-alignment marginalization). Whereas Ref.~\cite{Mani2026_Foundations} evaluated this compiled vector using an uncalibrated Eisenstein--Hu + analytic nonlinear boost (which artificially inflated the CDM prediction to $\chi^2 = 23.27$), re-evaluating the exact same 4-bin summary vector with official \texttt{CAMB} \texttt{HMCode 2020} (\texttt{mead2020}) nonlinear power eliminates that analytic artifact (to be noted in an updated revision of \cite{Mani2026_Foundations}) and gives $\chi^2_{\rm KiDS} = 1.04$ ($1.039$) for $\Lambda$CDM (+SH0ES) and $\chi^2_{\rm KiDS} = 1.75$ ($1.754$) for unsuppressed Early-RBIC (+SH0ES)—a mild offset of $\Delta\chi^2_{\rm KiDS} = +0.72$ ($<1.0\sigma$).
+
+In RBIC, quantum pressure in a Bose--Einstein condensate (BEC) dark-matter component with mass fraction $f_{\rm BEC} \in (0, 1]$ suppresses linear density perturbations below the Jeans scale $k_\star$. At the amplitude level, $\delta_{\rm tot} = (1 - f_{\rm BEC})\delta_c + f_{\rm BEC}\delta_{\rm BEC}$, which yields a phenomenological mixed matter power spectrum:
+\begin{equation}
+    P_{\rm mixed}(k, z) = P_{\rm CDM}(k, z)\left[1 - f_{\rm BEC} + \frac{f_{\rm BEC}}{1 + (k/k_\star)^2}\right]^2,
+    \label{eq:jeans_filter}
+\end{equation}
+accompanied by scale-dependent linear growth suppression $D(a) \propto a^{1 - \frac{3}{5}f_{\rm BEC}}$ for $k > k_\star$. Note that Eq.~\eqref{eq:jeans_filter} is a phenomenological transfer filter (not a Boltzmann-derived transfer function) and is partially degenerate with AGN/baryonic feedback on $k \gtrsim 0.5\;h\,\mathrm{Mpc}^{-1}$. Evaluating Eq.~\eqref{eq:jeans_filter} with calibrated \texttt{mead2020} against the 4-bin KiDS-Legacy DR5 shear variance yields (Figure~\ref{fig:h0_s8_bridge}):
+\begin{itemize}
+    \item \textbf{Pure-BEC Limit ($f_{\rm BEC}=1$):} Scanning $k_\star^{-1} \in [0, 2.5]\;h^{-1}\mathrm{Mpc}$ under the squared amplitude filter Eq.~\eqref{eq:jeans_filter} yields a shallow minimum for Early-RBIC at $k_\star^{-1} = 0.30\;h^{-1}\mathrm{Mpc}$ ($k_\star = 3.33\;h\,\mathrm{Mpc}^{-1}$), lowering $\chi^2_{\rm KiDS}$ from $1.75$ to $0.93$ ($0.925$, $\Delta\chi^2_{\rm KiDS} = -0.83$, $<1.0\sigma$), before rising steeply to $\chi^2_{\rm KiDS} = 39.25$ at $k_\star^{-1}=2.5$. A nominal $\Delta\chi^2 = +2.71$ threshold from the minimum corresponds to $k_\star > 1.44\;h\,\mathrm{Mpc}^{-1}$ for Early-RBIC and $k_\star > 1.94\;h\,\mathrm{Mpc}^{-1}$ for $\Lambda$CDM (+SH0ES, $\min \chi^2_{\rm KiDS}=1.04$ rising to $43.13$ at $k_\star^{-1}=2.5$). However, because overlapping real-space angular apertures across $\theta = 0.25^\circ\text{–}2.0^\circ$ are strongly correlated, diagonal variance errors overweight the statistical information; accordingly, these $\Delta\chi^2 = 2.71$ thresholds are strictly \emph{illustrative} rather than rigorous $95\%$ CL constraints.
+    \item \textbf{Joint Statistical Accounting:} Combining Planck + DESI + Pantheon+ + SH0ES with the 4-bin KiDS-Legacy DR5 consistency check gives three transparent comparisons relative to $\Lambda$CDM (+SH0ES): (i) \emph{without $k_\star$} (2 d.o.f.: $f_{\rm EDE}, z_c$), $\Delta\chi^2_{\rm total} = -17.38 + (1.754 - 1.039) = -16.67$ ($3.67\sigma$, $\Delta\mathrm{AIC} = -12.67$, $\Delta\mathrm{BIC} = -1.20$); (ii) \emph{including $k_\star$ in both models} (2 d.o.f.), $\Delta\chi^2_{\rm total} = -17.38 + (0.925 - 1.038) = -17.50$ ($3.78\sigma$, $\Delta\mathrm{AIC} = -13.50$, $\Delta\mathrm{BIC} = -2.03$), noting that $k_\star$ does not affect $H_0$; and (iii) \emph{Early-RBIC + $k_\star$ vs.\ $\Lambda$CDM} (3 d.o.f.), $\Delta\chi^2_{\rm total} = -17.50$ ($3.45\sigma$, $\Delta\mathrm{AIC} = -11.50$, $\Delta\mathrm{BIC} = +5.70$).
+    \item \textbf{Lyman-$\alpha$ & Mixed-BEC Constraints:} The physically decisive lower bound on $k_\star$ comes from high-resolution Lyman-$\alpha$ forest observations, which enforce $m_{\rm ULA} \gtrsim 2\times 10^{-20}\;\mathrm{eV}$ ($k_\star \gg 10\;h\,\mathrm{Mpc}^{-1}$) for $100\%$ BEC/ultralight axion (ULA) dark matter \cite{Irsic2017,RogersPeiris2021}. For lighter Jeans scales ($k_\star \sim 0.2\text{--}1.0\;h\,\mathrm{Mpc}^{-1}$, corresponding to $m_{\rm ULA} \sim 4\times 10^{-28}\text{--}10^{-26}\;\mathrm{eV}$ under the standard linear Jeans relation $k_J \propto m^{1/2}$), combined CMB+LSS and Lyman-$\alpha$ bounds restrict the BEC fraction to at most a few percent ($f_{\rm BEC} \lesssim 0.02\text{--}0.05$) \cite{Hlozek2018}, ruling out large mixed fractions ($f_{\rm BEC} \sim 0.15\text{--}0.30$). Crucially, because calibrated \texttt{HMCode 2020} already places Early-RBIC within $1.0\sigma$ of KiDS-Legacy DR5, no large $S_8$ suppression is required.
+\end{itemize}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{fig3_h0_s8_bridge_kids.png}
+    \caption{(a) Exact calibrated \texttt{HMCode 2020} KiDS-Legacy DR5 $\chi^2_{\rm KiDS}$ vs.\ $k_\star^{-1}$ under Eq.~\eqref{eq:jeans_filter} for Early-RBIC (+SH0ES) ($\chi^2(k_\star\!\to\!\infty)=1.75 \to 0.93$) and $\Lambda$CDM (+SH0ES) ($\chi^2(k_\star\!\to\!\infty)=1.04$), showing the indicative ($\Delta\chi^2=2.71$, diagonal-error) thresholds $k_\star > 1.44\;h\,\mathrm{Mpc}^{-1}$ (Early-RBIC) and $k_\star > 1.94\;h\,\mathrm{Mpc}^{-1}$ ($\Lambda$CDM). (b) Joint $H_0$--$S_8$ plane showing that Early-RBIC ($H_0=71.52 \pm 0.80$, $S_{8,\rm lin}=0.8311 \pm 0.0111$) sits at a $1.0\sigma$ offset from KiDS-Legacy DR5 ($S_8=0.815^{+0.016}_{-0.021}$ \cite{Wright2025}) while overlapping SH0ES.}
+    \label{fig:h0_s8_bridge}
+\end{figure}
+
+\section{Future Phase Targets (2026--2035) and Consistency Checks}\label{sec:future}
+
+The unified RBIC framework yields three observational consistency checks and future targets comparing Early-RBIC ($H_0 \approx 71.6$, $r_{\rm drag} \approx 141.3\;\mathrm{Mpc}$) against both $\Lambda$CDM and pure Rung-2 distance-ladder modifications ($H_0 \approx 68.3$):
+\begin{enumerate}
+    \item \textbf{CMB-S4 / LiteBIRD High-$\ell$ Polarization:} As shown in Figure~\ref{fig:early_rbic}(b) (computed from lensed \texttt{CAMB} \texttt{total} spectra comparing Early-RBIC (+SH0ES) against $\Lambda$CDM (+SH0ES)), Early-RBIC produces subtle fractional temperature residuals ($\Delta C_\ell^{TT}/C_\ell^{TT} = -1.59\%$ at $\ell=30$, $+0.09\%$ at $\ell=1000$, $+1.28\%$ at $\ell=3000$) and $EE$ polarization residuals ($\Delta C_\ell^{EE}/C_\ell^{EE} = -3.19\%$ at $\ell=30$, $+0.33\%$ at $\ell=1000$, $+1.48\%$ at $\ell=3000$). While the low-$\ell$ shift lies well inside cosmic variance ($\sim 18\%$ at $\ell=30$) and Planck 2018 \texttt{plik} readily accommodates the high-$\ell$ residuals ($\Delta\chi^2_{\rm CMB} = -0.84$), the $\sim 1\text{--}1.5\%$ acoustic damping-tail shifts at $\ell = 1000\text{--}3000$ provide a target for future Stage-IV CMB polarization surveys, subject to parameter degeneracies, foreground marginalization, and a full Fisher forecast.
+    \item \textbf{Lyman-$\alpha$ & Stage-IV Large-Scale Structure:} Existing BOSS/eBOSS Lyman-$\alpha$ forest data tightly constrain both canonical EDE perturbations \cite{Goldstein2023} and light BEC/ULA fractions ($f_{\rm BEC} \lesssim 0.02\text{--}0.05$) \cite{Irsic2017,RogersPeiris2021,Hlozek2018}. Note that because $S_{8,\rm lin} = 0.8311$ in Early-RBIC is nearly identical to Planck-only $\Lambda$CDM ($\sim 0.832$), upcoming Euclid and Rubin LSST weak-lensing shear measurements alone will not separate Early-RBIC from Planck-$\Lambda$CDM (the $S_8$ contrast is solely relative to $\Lambda$CDM (+SH0ES) $= 0.8046$ in Table~\ref{tab:early_rbic}), though joint analyses will test late-time dark energy evolution alongside $w_{\rm eff}(z_{\rm ph} \approx 0.51) = -1$ \cite{Mani2026_Foundations,HuWang2023}.
+    \item \textbf{One-Step Probes (GW Standard Sirens \& CTA):} Gravitational-wave bright/dark sirens (LVK O4/O5, Einstein Telescope) and CTA gamma-ray attenuation—being independent of both $r_{\rm drag}$ and Rung-2 Cepheids \cite{Perivolaropoulos2024}—will arbitrate between $H_0 \approx 71.6$ (Early-RBIC) and $H_0 \approx 68.3$ (distance-ladder physics).
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+We have established a computation-backed synthesis of the Hubble tension and cosmic shear concordance within RBIC across past, current, and future cosmic epochs. On Pantheon+SH0ES (full STAT+SYS covariance), sky dipoles and $z > 0.01$ $M_B$ transitions are ruled out on BIC, confirming that the $6.40\sigma$ local offset resides at Rung~2. At the pre-recombination epoch, Early-RBIC (parameterized identically to $n=3$ EDE via \texttt{AxionEffectiveFluid}) yields $H_0 = 71.52 \pm 0.80\;\mathrm{km\,s^{-1}\,Mpc^{-1}}$ and $r_{\rm drag} = 141.55 \pm 1.55\;\mathrm{Mpc}$ in an approximately converged \texttt{Cobaya} MCMC when the SH0ES prior is included ($\Delta\chi^2 = -17.38$, $\Delta\mathrm{BIC} = -1.92$, SH0ES-prior-driven; without SH0ES, $\Delta\chi^2 = -1.37$, $\Delta\mathrm{BIC} = +14.10$). Evaluating the 4-bin KiDS-Legacy DR5 shear variance with calibrated \texttt{CAMB} \texttt{HMCode 2020} reveals no severe clustering penalty ($\chi^2_{\rm KiDS} = 1.75$ vs.\ $\Lambda$CDM's $1.04$, $\Delta\chi^2_{\rm KiDS} = +0.72$ unrounded; joint $\Delta\chi^2_{\rm total} = -16.67$, $3.67\sigma$, $\Delta\mathrm{BIC} = -1.20$) alongside a $1.0\sigma$ parameter-level $S_8$ offset. While the diagonal-error KiDS check provides only an illustrative constraint on $k_\star$, physical Lyman-$\alpha$ bounds enforce $k_\star \gg 10\;h\,\mathrm{Mpc}^{-1}$ for $100\%$ BEC and restrict light BEC fractions to $f_{\rm BEC} \lesssim 0.02\text{--}0.05$, leaving $\sim 1\text{--}1.5\%$ high-$\ell$ $TT/EE$ signatures and one-step standard sirens as key consistency targets for Stage-IV surveys.
+
+\begin{thebibliography}{99}
+
+\bibitem{Planck2020}
+N.~Aghanim et~al. [Planck Collaboration], \emph{Planck 2018 results. VI. Cosmological parameters}, Astron.\ Astrophys.\ \textbf{641} (2020) A6, arXiv:1807.06209.
+
+\bibitem{Riess2022}
+A.~G.~Riess et~al., \emph{A Comprehensive Measurement of the Local Value of the Hubble Constant with 1 km s$^{-1}$ Mpc$^{-1}$ Uncertainty from the Hubble Space Telescope and the SH0ES Team}, Astrophys.\ J.\ Lett.\ \textbf{934} (2022) L7, arXiv:2112.04510.
+
+\bibitem{DiValentino2021}
+E.~Di~Valentino et~al., \emph{In the realm of the Hubble tension---a review of solutions}, Class.\ Quant.\ Grav.\ \textbf{38} (2021) 153001, arXiv:2103.01183.
+
+\bibitem{HuWang2023}
+J.-P.~Hu and F.-Y.~Wang, \emph{Hubble Tension: The Evidence of New Physics}, Universe \textbf{9} (2023) 94, arXiv:2302.05709.
+
+\bibitem{Perivolaropoulos2024}
+L.~Perivolaropoulos, \emph{Hubble Tension or Distance Ladder Crisis?}, arXiv:2408.11031.
+
+\bibitem{Wright2025}
+A.~H.~Wright et~al., \emph{KiDS-Legacy: Cosmological constraints from cosmic shear with the complete Kilo-Degree Survey}, Astron.\ Astrophys.\ \textbf{703} (2025) A158.
+
+\bibitem{Mani2026_Foundations}
+S.~R.~Mani, \emph{Relativistic Bose Interval Cosmology: Foundations, Vacuum Thermodynamics, and Observational Synthesis}, SSRN Electronic Journal (2026), \href{https://doi.org/10.2139/ssrn.7656002}{doi:10.2139/ssrn.7656002}.
+
+\bibitem{KnoxMillea2020}
+L.~Knox and M.~Millea, \emph{Hubble constant hunter's guide}, Phys.\ Rev.\ D \textbf{101} (2020) 043533, arXiv:1908.03663.
+
+\bibitem{Brout2022}
+D.~Brout et~al., \emph{The Pantheon+ Analysis: Cosmological Constraints}, Astrophys.\ J.\ \textbf{938} (2022) 110, arXiv:2202.04077.
+
+\bibitem{Poulin2019}
+V.~Poulin, T.~L.~Smith, T.~Karwal, and M.~Kamionkowski, \emph{Early Dark Energy Can Resolve The Hubble Tension}, Phys.\ Rev.\ Lett.\ \textbf{122} (2019) 221301, arXiv:1811.04083.
+
+\bibitem{Hill2020}
+J.~C.~Hill, E.~McDonough, M.~W.~Toomey, and S.~Alexander, \emph{Early dark energy does not restore cosmological concordance}, Phys.\ Rev.\ D \textbf{102} (2020) 043507, arXiv:2003.07355.
+
+\bibitem{Goldstein2023}
+S.~Goldstein, J.~C.~Hill, V.~Ir\v{s}i\v{c}, and B.~D.~Sherwin, \emph{Canonical Hubble-Tension-Resolving Early Dark Energy Cosmologies Are Inconsistent with the Lyman-$\alpha$ Forest}, Phys.\ Rev.\ Lett.\ \textbf{131} (2023) 201001, arXiv:2303.00746.
+
+\bibitem{Irsic2017}
+V.~Ir\v{s}i\v{c}, M.~Viel, M.~G.~Haehnelt, J.~S.~Bolton, and G.~D.~Becker, \emph{First Constraints on Fuzzy Dark Matter from Lyman-$\alpha$ Forest Data and Hydrodynamical Simulations}, Phys.\ Rev.\ Lett.\ \textbf{119} (2017) 031302, arXiv:1703.04683.
+
+\bibitem{RogersPeiris2021}
+K.~K.~Rogers and H.~V.~Peiris, \emph{Strong Bound on Canonical Ultralight Axion Dark Matter from the Lyman-Alpha Forest}, Phys.\ Rev.\ Lett.\ \textbf{126} (2021) 071302, arXiv:2007.12705.
+
+\bibitem{Hlozek2018}
+R.~Hlo\v{z}ek, D.~J.~E.~Marsh, and D.~Grin, \emph{Using the Full Power of the Cosmic Microwave Background to Probe Axion Dark Matter}, Mon.\ Not.\ Roy.\ Astron.\ Soc.\ \textbf{476} (2018) 3063, arXiv:1708.05681.
+
+\end{thebibliography}
+
+\end{document}

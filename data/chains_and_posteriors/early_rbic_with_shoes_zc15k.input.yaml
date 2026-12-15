@@ -1,0 +1,136 @@
+theory:
+  camb:
+    extra_args:
+      lens_potential_accuracy: 1
+      dark_energy_model: AxionEffectiveFluid
+      w_n: 0.5
+      theta_i: 2.8
+likelihood:
+  planck_2018_lowl.TT: null
+  planck_2018_lowl.EE: null
+  planck_2018_highl_plik.TTTEEE_lite_native: null
+  planck_2018_lensing.native: null
+  bao.desi_dr2: null
+  sn.pantheonplus: null
+  sh0es_h0:
+    external: true
+    requires:
+    - H0
+params:
+  H0:
+    prior:
+      min: 62.0
+      max: 79.0
+    ref:
+      dist: norm
+      loc: 71.52
+      scale: 0.35
+    proposal: 0.25
+    latex: H_0
+  ombh2:
+    prior:
+      min: 0.02
+      max: 0.026
+    ref:
+      dist: norm
+      loc: 0.02282
+      scale: 0.00015
+    proposal: 0.00012
+    latex: \Omega_b h^2
+  omch2:
+    prior:
+      min: 0.1
+      max: 0.155
+    ref:
+      dist: norm
+      loc: 0.1294
+      scale: 0.0012
+    proposal: 0.0008
+    latex: \Omega_c h^2
+  tau:
+    prior:
+      min: 0.02
+      max: 0.1
+    ref:
+      dist: norm
+      loc: 0.0578
+      scale: 0.006
+    proposal: 0.004
+    latex: \tau
+  logA:
+    prior:
+      min: 2.8
+      max: 3.3
+    ref:
+      dist: norm
+      loc: 3.064
+      scale: 0.015
+    proposal: 0.012
+    drop: true
+    latex: \log(10^{10} A_s)
+  As:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+    latex: A_s
+  ns:
+    prior:
+      min: 0.92
+      max: 1.04
+    ref:
+      dist: norm
+      loc: 0.989
+      scale: 0.005
+    proposal: 0.003
+    latex: n_s
+  fde_zc:
+    prior:
+      min: 0.005
+      max: 0.18
+    ref:
+      dist: norm
+      loc: 0.06
+      scale: 0.012
+    proposal: 0.008
+    latex: f_{\rm EDE}(z_c)
+  zc:
+    prior:
+      min: 1500.0
+      max: 15000.0
+    ref:
+      dist: norm
+      loc: 5400.0
+      scale: 400.0
+    proposal: 250.0
+    latex: z_c
+  A_planck:
+    prior:
+      dist: norm
+      loc: 1.0
+      scale: 0.0025
+    ref:
+      dist: norm
+      loc: 1.0015
+      scale: 0.0005
+    proposal: 0.0005
+    latex: A_{\rm Planck}
+  sigma8:
+    latex: \sigma_8
+  S8:
+    derived: 'lambda sigma8, omegam: sigma8 * np.sqrt(omegam / 0.3)'
+    latex: S_8
+  rdrag:
+    latex: r_{\rm drag}\;[\mathrm{Mpc}]
+  omegam:
+    latex: \Omega_m
+sampler:
+  mcmc:
+    burn_in: 100
+    max_tries: 5000
+    Rminus1_stop: 0.025
+    Rminus1_cl_stop: 0.15
+    max_samples: 25000
+    output_every: 30s
+    learn_proposal: true
+    learn_every: 40d
+    covmat: D:\research\RBIC_Perturbations\chains\early_rbic_with_shoes.covmat
+output: early_rbic_with_shoes_zc15k
+packages_path: D:\research\cobaya_packages

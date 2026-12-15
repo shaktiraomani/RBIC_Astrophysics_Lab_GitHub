@@ -1,0 +1,161 @@
+Cover Letter — Resubmission to Physics of the Dark Universe (PDU)
+Elsevier | ISSN 2212-6864
+Date: November 28, 2026
+Previous Reference: DARK-D-26-02429
+
+To the Editors,
+Physics of the Dark Universe
+
+Dear Professor/Editor,
+
+I am pleased to submit the substantially expanded and revised manuscript:
+
+  Title:  "Relativistic Bose Interval Cosmology: Foundations, Vacuum
+           Thermodynamics, and Observational Synthesis"
+  Author: Shakti Rao Mani (School of Sciences, Indira Gandhi National Open University,
+          Maidan Garhi, New Delhi, 110068, India)
+  MSC:    85A40, 83F05, 83C45, 81V70
+
+for consideration as a Research Article in Physics of the Dark Universe.
+
+Following the earlier editorial decision on DARK-D-26-02429 noting that the prior version was limited to background distance priors, this revised manuscript now includes a complete **full Boltzmann-perturbation MCMC analysis** implemented in CAMB and Cobaya.
+
+─────────────────────────────────────────────
+1. WHAT THE PAPER DOES
+─────────────────────────────────────────────
+This paper presents the foundational framework of Relativistic Bose
+Interval Cosmology (RBIC), a theory that embeds a macroscopic Bose–Einstein
+condensate (BEC) of ultralight scalar quanta into the Modified Measure Theory
+(MMT) geometric framework. The key results are:
+
+  (a) A conformal-frame torsion construction (curl-free gradient torsion
+      T_μ = ∂_μ ln χ) that links the BEC density contrast to geometry.
+
+  (b) A Madelung-fluid Raychaudhuri equation that replaces the classical
+      focusing singularity with a quantum-pressure bounce.
+
+  (c) A phenomenological Boltzmann vacuum-activation mechanism (B_RB) that
+      generates late-time dark energy without a bare cosmological constant.
+
+  (d) A phantom crossing at z_ph ≈ 0.49–0.51 (w_eff crossing −1) driven by
+      the condensate ratio γ_T/ξ_RB = 1.20, consistent with DESI DR2 2025
+      and Pantheon+/Union3/DES 5YR supernova compilations.
+
+  (e) A KiDS-Legacy DR5 4-bin shear-variance check placing a lower bound
+      k★ ≳ 0.35 h/Mpc (λ_J = 2π/k★ ≲ 18 h⁻¹ Mpc ≈ 26 Mpc; >2.9σ exclusion
+      for k★ ≤ 0.25 h/Mpc), with k★ = 0.51 h/Mpc (λ_J = 12.3 h⁻¹ Mpc ≈ 18 Mpc)
+      reducing the conditional S₈,lin = 0.873 χ² from 19.44 to 3.22 while
+      remaining consistent with free-σ₈ ΛCDM (χ² = 1.12).
+
+  (f) AIC/BIC model comparison against ΛCDM, wCDM, and w₀wₐCDM across
+      Pantheon+, DES-SN5YR, and Union3: full RBIC (k = 6) achieves
+      ΔAIC = −4.82 to −8.92 (ΔBIC = +5.99, +4.36, −4.31), while the
+      calibrated 1-parameter branch (RBIC-1p, γ_T = 1.20 ξ_RB, k = 5) yields
+      ΔAIC = −6.82 to −10.05 and ΔBIC = −1.41, −3.17, −7.74.
+
+  (g) NEW — Effective w_eff(a)+PPF Perturbation Analysis (CAMB + Cobaya):
+      We implement the exact numerically solved w_eff(a) table in a custom
+      CAMB DarkEnergyPPF module (RBICCAMB) and run Cobaya MCMC + bobyqa
+      minimization for both RBIC and ΛCDM across Planck 2018 TT/TE/EE +
+      CMB lensing + DESI DR2 BAO + Pantheon+, DES-SN5YR, Union3, and SDSS DR16
+      RSD. Relative to ΛCDM, exact w_eff(a)+PPF RBIC achieves Δχ² = −10.40
+      (2.77σ, ΔAIC = −6.40, ΔBIC = +5.07) on Pantheon+, strengthening to
+      Δχ² = −19.56 (4.03σ, ΔBIC = −3.90) with DES-SN5YR, −15.08 (3.46σ,
+      ΔBIC = −1.94) with Union3, and −12.34 (3.08σ, ΔBIC = +3.14) with
+      SDSS DR16 RSD. Joint marginalization with 4-bin KiDS-Legacy DR5 shear
+      variance yields k★ > 0.556 h/Mpc (95% CL, Δχ²_KiDS = −2.02, 1.4σ) and
+      S₈^BEC = 0.811 +0.013/−0.017, consistent with KiDS-Legacy DR5 (0.815 ± 0.018).
+
+Crucially, the paper is scientifically honest about its scope:
+  • The RBIC vacuum mechanism does NOT solve the bare cosmological constant
+    problem (T_c⁴ ~ 10⁻¹²⁵ eV⁴ << ρ_obs ~ 10⁻¹¹ eV⁴ is stated explicitly).
+  • H₀ = 67.72 km/s/Mpc is Planck-consistent; the SH0ES Hubble tension is
+    NOT claimed to be resolved.
+  • The KiDS shear "detection" is stated conditionally; a free-σ₈ test is
+    presented as the honest bound.
+
+─────────────────────────────────────────────
+2. RELATIONSHIP TO PUBLISHED SERIES
+─────────────────────────────────────────────
+This is the foundational paper of a multi-paper RBIC series. A companion
+astrophysical application of the geometric-torsional interval framework has
+recently been published in Physics of the Dark Universe:
+
+  • S. R. Mani, "Torsional Drag from a Spacetime Interval: A Geometric
+    Framework for Anomalous ICM Turbulence in H1821+643," Phys. Dark Univ.
+    (2026), Article 102524, doi:10.1016/j.dark.2026.102524.
+
+Related preprints/papers are also available on SSRN:
+
+  • SSRN doi:10.2139/ssrn.7656002 (foundational preprint & companion series)
+  • SSRN (Paper 6: KiDS S₈ weak-lensing analysis — under revision)
+
+The present submission represents a self-contained foundational treatment
+and does not require the companion papers to be read first.
+
+─────────────────────────────────────────────
+3. DATA AND CODE AVAILABILITY
+─────────────────────────────────────────────
+All numerical tables, MCMC chains, verification scripts, and figure
+generation code are deposited at:
+
+  GitHub: https://github.com/shaktiraomani/RBIC_Foundations
+  (Zenodo DOI to be added at acceptance; placeholder in manuscript)
+
+The observational data used (Pantheon+, Union3, DES 5YR, KiDS-Legacy DR5,
+Planck 2018, DESI DR2) are all publicly available and cited in the paper.
+
+─────────────────────────────────────────────
+4. SUGGESTED REVIEWERS
+─────────────────────────────────────────────
+The manuscript would benefit from review by specialists in:
+
+  (a) BEC/ultralight dark matter cosmology (FDM / fuzzy DM community):
+      e.g., researchers working on Schrodinger–Poisson dynamics, Jeans
+      scale constraints, Lyman-alpha bounds.
+
+  (b) Metric Measure Theory / modified gravity with torsion:
+      e.g., researchers familiar with Teleparallel gravity, f(T) cosmology,
+      or the Zlosnik–Ferreira–Starkman MMT framework.
+
+  (c) Dynamical dark energy and phantom crossing:
+      e.g., researchers working on CPL parameterization, DESI DR2
+      w₀waCDM analysis, or quintom crossing models.
+
+  (d) Weak gravitational lensing statistics:
+      e.g., KiDS, HSC, or DES collaboration members familiar with
+      shear-variance statistics and baryonic feedback marginalization.
+
+─────────────────────────────────────────────
+5. CONFLICT OF INTEREST / ETHICAL STATEMENT
+─────────────────────────────────────────────
+The author declares no competing financial interests or personal
+relationships that could appear to influence the work reported in this paper.
+
+This manuscript has not been published elsewhere and is not under
+consideration by any other journal. The preprint versions on SSRN are
+disclosed above in accordance with Elsevier's preprint policy.
+
+I confirm that all data used are publicly available, all code is provided
+in the supplementary repository, and the manuscript adheres to PDU's
+guidelines for Research Articles.
+
+I look forward to the editorial team's feedback and thank you for
+considering this submission.
+
+Respectfully yours,
+
+Shakti Rao Mani
+School of Sciences, Indira Gandhi National Open University
+Maidan Garhi, New Delhi, 110068, India
+E-mail: shaktimanibhu@gmail.com
+ORCID:  https://orcid.org/0009-0005-6066-8584
+
+─────────────────────────────────────────────
+Manuscript details (for editorial system):
+  • Word count (main text, excl. refs/figs): ~10,000
+  • Number of figures: 5
+  • Number of tables: 1
+  • Supplementary files: Yes (data package, scripts)
+  • Suggested section: Dark Energy / Modified Gravity / Dark Matter
+─────────────────────────────────────────────

@@ -1,0 +1,27 @@
+Dear Dr. Rogerio and Editors of Physics of the Dark Universe,
+
+Re: Submission of Revised Manuscript DARK-D-26-01665.R1
+Title: "Torsional Drag from a Spacetime Interval: A Geometric Framework for Anomalous ICM Turbulence in H1821+643"
+Author: Shakti Rao Mani (School of Sciences, Indira Gandhi National Open University)
+
+We are pleased to submit the revised version of our manuscript DARK-D-26-01665 for publication as a regular research article in Physics of the Dark Universe.
+
+We have comprehensively addressed all comments and suggestions provided by Reviewer 1 and the Editorial evaluation. Specifically:
+1. Title and Framing: The title has been changed to "Torsional Drag from a Spacetime Interval: A Geometric Framework for Anomalous ICM Turbulence in H1821+643", removing all unreserved "first-principles" claims throughout the text and presenting the work as a self-consistent geometric framework.
+2. Microstate Polarization & Physical Foundations: Grounded the horizon microstate spin polarization in standard accretion flow transitions (Shakura-Sunyaev thin disk vs. ADAF at lambda_thresh = 0.01; Assumption A5) and established the dipole spin source j_spin = curl(J delta^3(r)) within ghost-free spin-1^+ Poincaré gauge theory (Sections 2 and 3).
+3. Baryonic Energy Transfer & Diffusion: Rigorously derived the coupling between the BEC condensate and baryonic plasma via Hall-Vinen mutual friction, and solved the steady-state turbulent diffusion equation to establish the sigma_v proportional to R^-1/4 radial scaling (Sections 4.3 and 5).
+4. Non-Thermal Pressure Fraction Reconciliation: Clarified the derivation of f_nth ~ 8.4% (+1.6%, -1.8%), confirming that the 1/3 factor in P_nth cancels identically with the factor of 3 in sigma_3D^2 = 3 sigma_v^2, and verified that cool-core parameters (kT = 6.0 keV, mu = 0.61, sigma_v = 281 km/s) reproduce the exact XRISM benchmark (Section 6.1).
+5. Quantitative Multi-Cluster Validation: Recalibrated alpha_{T,0} = 553 (+107, -108) on H1821+643 and evaluated parameter-free predictions across six comparison clusters (Table 1), achieving chi^2 = 1.12 (p = 0.57) across pure detection systems.
+6. Model Diagnostic Matrix & Nuanced Framing: Added a comprehensive comparison matrix (Table 2) contrasting Torsional Drag against quasar winds, relativistic jets, and core sloshing, ensuring full scholarly fairness toward conventional feedback channels.
+7. Technical & Typographic Refinements: Enhanced table responsiveness using dynamic tabularx environments, split complex equations across multiple lines to guarantee margin integrity, verified all 27 references, and pruned all third-party files.
+
+A detailed, point-by-point Response to Reviewers document and an Author Statement are enclosed.
+
+Thank you very much for your continued consideration of our work.
+
+Sincerely,
+
+Shakti Rao Mani
+School of Sciences, Indira Gandhi National Open University,
+Maidan Garhi, New Delhi 110068, India
+Email: shaktimanibhu@gmail.com

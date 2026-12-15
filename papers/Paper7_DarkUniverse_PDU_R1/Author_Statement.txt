@@ -1,0 +1,33 @@
+Author Statement & Declarations
+
+Manuscript Title: Torsional Drag from a Spacetime Interval: A Geometric Framework for Anomalous ICM Turbulence in H1821+643
+Manuscript Number: DARK-D-26-01665.R1
+Journal: Physics of the Dark Universe (Elsevier)
+Author: Shakti Rao Mani
+Affiliation: School of Sciences, Indira Gandhi National Open University, Maidan Garhi, New Delhi 110068, India
+Email: shaktimanibhu@gmail.com
+
+----------------------------------------------------------------------
+1. CRediT Author Statement (Author Contributions)
+----------------------------------------------------------------------
+Shakti Rao Mani: Conceptualization, Methodology, Formal analysis, Theoretical derivation, Software & Numerical calculations, Validation, Investigation, Data curation, Writing - original draft, Writing - review & editing, Visualization, Project administration.
+
+----------------------------------------------------------------------
+2. Declaration of Competing Interests (Conflict of Interest)
+----------------------------------------------------------------------
+The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+----------------------------------------------------------------------
+3. Funding Statement
+----------------------------------------------------------------------
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+----------------------------------------------------------------------
+4. Data Availability Statement
+----------------------------------------------------------------------
+All calculation scripts and data required to reproduce the theoretical derivations and figures presented in this article are available from the author upon reasonable request. Observational X-ray spectroscopic datasets analyzed in this study are publicly available through the XRISM and Chandra data archives.
+
+----------------------------------------------------------------------
+5. Declaration of Generative AI in Scientific Writing
+----------------------------------------------------------------------
+During the preparation of this work, the author utilized AI-assisted tools for coding assistance, mathematical cross-verification, and language editing. After using this tool/service, the author reviewed and edited the content as needed and takes full responsibility for the content of the publication.
